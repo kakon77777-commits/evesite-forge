@@ -1,0 +1,226 @@
+{
+  "schema_version": "evesite-forge/resource-snapshot/v1",
+  "registry_sha256": "REPLACE_WITH_NORMALIZED_REGISTRY_DIGEST",
+  "as_of": "2026-12-15T01:00:00Z",
+  "domains": [
+    {
+      "domain_name": "EXAMPLE.COM.",
+      "registrar_ref": "synthetic-registrar",
+      "expires_at": "2027-01-01T00:00:00Z",
+      "auto_renew_declared": false,
+      "evidence": {
+        "source_kind": "synthetic",
+        "source_ref": "domain-example",
+        "observed_at": "2026-12-15T00:00:00Z"
+      }
+    },
+    {
+      "domain_name": "example.net",
+      "registrar_ref": null,
+      "expires_at": null,
+      "auto_renew_declared": null,
+      "evidence": {
+        "source_kind": "synthetic",
+        "source_ref": "domain-unknown",
+        "observed_at": "2026-12-15T00:00:00Z"
+      }
+    }
+  ],
+  "dns": [
+    {
+      "hostname": "example.com",
+      "record_type": "A",
+      "expected": [
+        "192.0.2.1"
+      ],
+      "observed": {
+        "status": "answer",
+        "values": [
+          "192.0.2.1"
+        ],
+        "evidence": {
+          "source_kind": "synthetic",
+          "source_ref": "dns-example",
+          "observed_at": "2026-12-15T00:00:00Z"
+        }
+      }
+    },
+    {
+      "hostname": "preview.example.com",
+      "record_type": "CNAME",
+      "expected": [
+        "example.com."
+      ],
+      "observed": {
+        "status": "answer",
+        "values": [
+          "example.net."
+        ],
+        "evidence": {
+          "source_kind": "synthetic",
+          "source_ref": "dns-example",
+          "observed_at": "2026-12-15T00:00:00Z"
+        }
+      }
+    },
+    {
+      "hostname": "example.net",
+      "record_type": "AAAA",
+      "expected": [],
+      "observed": {
+        "status": "error",
+        "values": [],
+        "evidence": {
+          "source_kind": "synthetic",
+          "source_ref": "dns-example",
+          "observed_at": "2026-12-15T00:00:00Z"
+        }
+      }
+    }
+  ],
+  "tls": [
+    {
+      "hostname": "example.com",
+      "observation": {
+        "status": "certificate-reported",
+        "fingerprint_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "not_before": "2026-11-01T00:00:00Z",
+        "not_after": "2027-01-01T00:00:00Z",
+        "evidence": {
+          "source_kind": "synthetic",
+          "source_ref": "tls-example",
+          "observed_at": "2026-12-15T00:00:00Z"
+        }
+      }
+    },
+    {
+      "hostname": "example.net",
+      "observation": {
+        "status": "verification-error",
+        "fingerprint_sha256": null,
+        "not_before": null,
+        "not_after": null,
+        "evidence": {
+          "source_kind": "synthetic",
+          "source_ref": "tls-example",
+          "observed_at": "2026-12-15T00:00:00Z"
+        }
+      }
+    }
+  ],
+  "costs": [
+    {
+      "cost_id": "shared-hosting",
+      "provider_ref": "synthetic-host",
+      "billing_ref": "shared-plan",
+      "category": "hosting",
+      "cadence": "monthly",
+      "basis": "declared-fixed",
+      "currency": "USD",
+      "amount_minor": 500,
+      "resource_refs": [
+        {
+          "kind": "deployment",
+          "id": "shared-prod"
+        },
+        {
+          "kind": "site",
+          "id": "research-a"
+        },
+        {
+          "kind": "site",
+          "id": "research-b"
+        }
+      ],
+      "evidence": {
+        "source_kind": "synthetic",
+        "source_ref": "billing-example",
+        "observed_at": "2026-12-15T00:00:00Z"
+      }
+    },
+    {
+      "cost_id": "domain-renewal",
+      "provider_ref": "synthetic-registrar",
+      "billing_ref": "annual-domain",
+      "category": "domain",
+      "cadence": "annual",
+      "basis": "declared-fixed",
+      "currency": "USD",
+      "amount_minor": 1000,
+      "resource_refs": [
+        {
+          "kind": "domain",
+          "id": "example.com"
+        }
+      ],
+      "evidence": {
+        "source_kind": "synthetic",
+        "source_ref": "billing-example",
+        "observed_at": "2026-12-15T00:00:00Z"
+      }
+    },
+    {
+      "cost_id": "preview-estimate",
+      "provider_ref": "synthetic-host",
+      "billing_ref": "preview-usage",
+      "category": "hosting",
+      "cadence": "monthly",
+      "basis": "estimate",
+      "currency": "TWD",
+      "amount_minor": 15000,
+      "resource_refs": [
+        {
+          "kind": "deployment",
+          "id": "a-preview"
+        }
+      ],
+      "evidence": {
+        "source_kind": "synthetic",
+        "source_ref": "billing-example",
+        "observed_at": "2026-12-15T00:00:00Z"
+      }
+    },
+    {
+      "cost_id": "unknown-service",
+      "provider_ref": "synthetic-service",
+      "billing_ref": "service-plan",
+      "category": "service",
+      "cadence": "monthly",
+      "basis": "unknown",
+      "currency": "USD",
+      "amount_minor": null,
+      "resource_refs": [
+        {
+          "kind": "site",
+          "id": "product-c"
+        }
+      ],
+      "evidence": {
+        "source_kind": "synthetic",
+        "source_ref": "billing-example",
+        "observed_at": "2026-12-15T00:00:00Z"
+      }
+    },
+    {
+      "cost_id": "setup-fee",
+      "provider_ref": "synthetic-host",
+      "billing_ref": "setup-fee",
+      "category": "other",
+      "cadence": "one-time",
+      "basis": "declared-fixed",
+      "currency": "USD",
+      "amount_minor": 2000,
+      "resource_refs": [
+        {
+          "kind": "deployment",
+          "id": "shared-prod"
+        }
+      ],
+      "evidence": {
+        "source_kind": "synthetic",
+        "source_ref": "billing-example",
+        "observed_at": "2026-12-15T00:00:00Z"
+      }
+    }
+  ]
+}
