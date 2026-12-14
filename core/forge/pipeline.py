@@ -1,11 +1,13 @@
 """K07 private incremental preview store; never deploys public content.
 
+K18 renders cache misses outside the SQLite writer transaction.
 A single SQLite writer serializes promotion. Logical per-site pointers and
 immutable build objects are distinct. Source is locally staged and unverified.
 """
 from __future__ import annotations
 
 import argparse
+from copy import deepcopy
 from contextlib import contextmanager
 import json
 import os
@@ -191,9 +193,16 @@ class PreviewStore:
             g.write_preview(files, source_root, target)
             check(read_artifact(target) == g.inventory(files), "new artifact integrity mismatch")
 
+    def _generation(self, site_id, expected_generation):
+        head = self.head(site_id)
+        actual = head["generation"] if head else 0
+        check(actual == expected_generation, "stale preview generation")
+        return head, actual
+
     def build(self, manifest, source_base, engine, *, expected_generation):
         check(isinstance(engine, str) and engine in ENGINES, "unknown trusted engine")
         check(type(expected_generation) is int and expected_generation >= 0, "invalid expected generation")
+        manifest = deepcopy(manifest)
         renderer = ENGINES[engine]
         base = g.local_directory(source_base)
         check(not self.root.is_relative_to(base) and not base.is_relative_to(self.root), "source/store overlap")
@@ -205,20 +214,32 @@ class PreviewStore:
                "renderer_sha256": code_identity(), "manifest_sha256": g.fingerprint(manifest),
                "projection_sha256": g.fingerprint(input_files)}
         bid = g.fingerprint(key)
+        # Read-only planning snapshot. Never hold the writer lock during render.
+        with self.transaction(write=False):
+            self._generation(site_id, expected_generation)
+            exists = self.db.execute("SELECT 1 FROM builds WHERE build_id=?", (bid,)).fetchone() is not None
+        rendered = None
+        if not exists:
+            files, receipt, source_root = renderer.render_inputs(manifest, inputs)
+            check(receipt["manifest_sha256"] == key["manifest_sha256"] and
+                  receipt["projection_sha256"] == key["projection_sha256"], "renderer input mismatch")
+            check(receipt["artifact_files"] == g.inventory(files), "renderer artifact mismatch")
+            check(code_identity() == key["renderer_sha256"], "renderer changed during build")
+            rendered = (files, receipt, source_root)
+        # Recheck the head and cache in the writer transaction. A competing
+        # update may have completed since planning; stale results never promote.
         with self.transaction():
-            head = self.head(site_id)
-            generation = head["generation"] if head else 0
-            check(generation == expected_generation, "stale preview generation")
+            head, generation = self._generation(site_id, expected_generation)
             row = self.db.execute("SELECT * FROM builds WHERE build_id=?", (bid,)).fetchone()
             if row:
                 check(json.loads(row["key_json"]) == key, "build key collision")
                 receipt = self.verified(row)
+                if rendered is not None:
+                    check(receipt == rendered[1], "concurrent renderer receipt mismatch")
                 cache = "hit"
             else:
-                files, receipt, source_root = renderer.render_inputs(manifest, inputs)
-                check(receipt["manifest_sha256"] == key["manifest_sha256"] and
-                      receipt["projection_sha256"] == key["projection_sha256"], "renderer input mismatch")
-                check(receipt["artifact_files"] == g.inventory(files), "renderer artifact mismatch")
+                check(rendered is not None, "cached build disappeared")
+                files, receipt, source_root = rendered
                 self._promote_object(bid, files, source_root)
                 self.db.execute("INSERT INTO builds VALUES (?,?,?,?,?)",
                                 (bid, site_id, encode(key), encode(receipt), g.fingerprint(receipt)))

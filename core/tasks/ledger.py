@@ -26,7 +26,11 @@ from core.storage.ledger import db_path, encode
 from core.tasks import model as m
 
 APP_ID = 0x45534654
-VERSION = 1
+VERSION = 2
+
+RECONCILIATION_DDL = """CREATE TABLE reconciliations(
+    task_id TEXT PRIMARY KEY REFERENCES tasks(task_id), recorded_at TEXT NOT NULL,
+    actor_ref TEXT NOT NULL, reason TEXT NOT NULL)"""
 
 DDL = (
     "CREATE TABLE settings(singleton INTEGER PRIMARY KEY CHECK(singleton=1), key_hash TEXT NOT NULL, policy TEXT NOT NULL, policy_sha256 TEXT NOT NULL)",
@@ -46,6 +50,7 @@ DDL = (
        finished_at TEXT, outcome TEXT, result_sha256 TEXT,
        UNIQUE(task_id,attempt))""",
     "CREATE INDEX attempt_day ON attempts(day)",
+    RECONCILIATION_DDL,
     """CREATE TABLE transitions(
        seq INTEGER PRIMARY KEY, task_id TEXT NOT NULL REFERENCES tasks(task_id),
        revision INTEGER NOT NULL, at TEXT NOT NULL, previous_state TEXT,
@@ -78,7 +83,11 @@ class TaskLedger:
                     self.db.execute(f"PRAGMA application_id={APP_ID}")
                     self.db.execute(f"PRAGMA user_version={VERSION}")
                 else:
-                    m.check(app == APP_ID and version == VERSION, "unsupported task database")
+                    m.check(app == APP_ID and version in (1, VERSION), "unsupported task database")
+                    if version == 1:
+                        # Existing v1 tasks and policy bytes remain unchanged.
+                        self.db.execute(RECONCILIATION_DDL)
+                        self.db.execute(f"PRAGMA user_version={VERSION}")
                     if create:
                         self._admin(operator_key)
                         m.check(self._policy() == policy, "existing task policy differs")
@@ -261,6 +270,11 @@ class TaskLedger:
             spent=self.db.execute("SELECT COUNT(*) FROM attempts WHERE day=?",(now[:10],)).fetchone()[0]
             if spent>=policy["daily_attempt_limit"]:
                 return {"status":"budget-exhausted","claim":None}
+            running = [self._record(row)["proposal"]["site_id"] for row in
+                       self.db.execute("SELECT * FROM tasks WHERE state='running'").fetchall()]
+            limit = policy.get("max_parallel_sites",1)
+            blocked = self._quarantined_sites()
+            skipped = False
             rows=self.db.execute("""SELECT * FROM tasks WHERE state IN ('queued','retry-wait')
                 AND not_before<=? AND deadline>? ORDER BY not_before,created_at,task_id""",(now,now)).fetchall()
             for row in rows:
@@ -273,10 +287,12 @@ class TaskLedger:
                     continue
                 m.check(m.executable(rec["proposal"]) and row["attempts"]<row["max_attempts"],
                         "invalid queued task")
-                # Conservative single active attempt globally in this store,
-                # not a parallel scheduler (K18).
-                if self.db.execute("SELECT 1 FROM tasks WHERE state='running' LIMIT 1").fetchone():
-                    return {"status":"busy","claim":None}
+                # Site exclusivity and global budget checked under the same
+                # SQLite writer lock, across all compliant host connections.
+                sid = rec["proposal"]["site_id"]
+                if sid in blocked or sid in running or len(running) >= limit:
+                    skipped = True
+                    continue
                 cid=secrets.token_hex(32)
                 lease=canonical_time(min(b.instant(row["deadline"]),b.instant(now)+timedelta(seconds=policy["lease_seconds"])))
                 attempt=row["attempts"]+1
@@ -285,7 +301,35 @@ class TaskLedger:
                 claimed=self._transition(row,"running","attempt-reserved","scheduler",now,
                                          attempts=attempt,claim_id=cid,lease_until=lease)
                 return {"status":"claimed","claim":{"task":claimed,"claim_id":cid}}
-            return {"status":"idle","claim":None}
+            return {"status":"busy" if skipped else "idle","claim":None}
+
+    def _quarantined_sites(self):
+        rows=self.db.execute("""SELECT t.* FROM tasks t LEFT JOIN reconciliations r USING(task_id)
+            WHERE t.state='escalated' AND t.reason='attempt-outcome-unknown' AND r.task_id IS NULL""").fetchall()
+        return {self._record(row)["proposal"]["site_id"] for row in rows}
+
+    def reconcile_ambiguous(self, task_id, *, expected_revision, operator_key, actor_ref, now=None):
+        """Operator confirms former worker is stopped and outcome investigated.
+
+        No success is inferred, no task requeued, and no budget refunded.
+        """
+        now=b.now_text(now)
+        b.integer(expected_revision,1,2**63-1,"revision")
+        identity(actor_ref,"actor_ref")
+        with self.transaction():
+            self._admin(operator_key)
+            row=self._row(task_id)
+            rec=self._record(row)
+            m.check(row["revision"]==expected_revision and row["state"]=="escalated"
+                    and row["reason"]=="attempt-outcome-unknown","not a matching ambiguous task")
+            m.check(now>=row["updated_at"],"reconciliation clock regression")
+            prior=self.db.execute("SELECT * FROM reconciliations WHERE task_id=?",(task_id,)).fetchone()
+            if prior is None:
+                self.db.execute("INSERT INTO reconciliations VALUES (?,?,?,?)",
+                                (task_id,now,actor_ref,"operator-confirmed-worker-stopped"))
+            return {"task_id":task_id,"site_id":rec["proposal"]["site_id"],
+                    "created":prior is None,"state":"escalated",
+                    "verified_outcome":None,"execution_authorized":False}
 
     def finish(self, task_id, claim_id, response, *, now=None):
         """Trusted dispatcher completion only. No raw result bodies persisted."""
@@ -341,6 +385,9 @@ class TaskLedger:
         return {"total":sum(counts.values()),"counts":counts,"items":[self._record(row) for row in rows],
                 "limit":limit,"budget":{"day_utc":now[:10],"attempt_limit":policy["daily_attempt_limit"],
                                         "attempts_spent":spent,"remaining":max(0,policy["daily_attempt_limit"]-spent)},
+                "concurrency":{"max_parallel_sites":policy.get("max_parallel_sites",1),
+                               "running":counts["running"],
+                               "quarantined_site_ids":sorted(self._quarantined_sites())},
                 "as_of":now,"automatic_background_execution":False,"external_execution_authorized":False}
 
     def history(self, task_id, *, limit=100):
@@ -382,7 +429,7 @@ def main(argv=None):
     sub.add_parser("task").add_argument("task_id")
     sub.add_parser("history").add_argument("task_id")
     sub.add_parser("recover")
-    for name in ("review","cancel"):
+    for name in ("review","cancel","reconcile-ambiguous"):
         cmd=sub.add_parser(name)
         cmd.add_argument("task_id")
         cmd.add_argument("--operator-key-file",type=Path,required=True)
@@ -408,8 +455,11 @@ def main(argv=None):
                 result={"escalated":ledger.recover()}
             elif args.command=="review":
                 result=ledger.review(args.task_id,load_json(args.review),operator_key=key,actor_ref=args.actor)
-            else:
+            elif args.command=="cancel":
                 result=ledger.cancel(args.task_id,expected_revision=args.expected_revision,operator_key=key,actor_ref=args.actor)
+            else:
+                result=ledger.reconcile_ambiguous(args.task_id,expected_revision=args.expected_revision,
+                                                   operator_key=key,actor_ref=args.actor)
         print(json.dumps(result,ensure_ascii=True,sort_keys=True,indent=2))
         return 0
     except (OSError,ValueError,KeyError,TypeError,RecursionError,sqlite3.Error) as exc:

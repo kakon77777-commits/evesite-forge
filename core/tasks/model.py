@@ -34,11 +34,14 @@ def check(ok, reason):
 
 
 def policy(value):
-    b.shape(value, "schema_version daily_attempt_limit lease_seconds retry_delay_seconds", "task policy")
+    fields = {"schema_version", "daily_attempt_limit", "lease_seconds", "retry_delay_seconds"}
+    check(isinstance(value,dict) and set(value) in (fields,fields|{"max_parallel_sites"}),"task policy: missing or unknown fields")
     check(value["schema_version"] == POLICY, "unsupported task policy")
     b.integer(value["daily_attempt_limit"], 1, 1000, "daily attempt limit")
     b.integer(value["lease_seconds"], 10, 120, "lease seconds")
     b.integer(value["retry_delay_seconds"], 30, 900, "retry delay seconds")
+    if "max_parallel_sites" in value:
+        b.integer(value["max_parallel_sites"], 1, 8, "parallel site limit")
     return dict(value)
 
 
