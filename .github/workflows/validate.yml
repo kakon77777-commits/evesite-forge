@@ -30,3 +30,5 @@ jobs:
         run: python tests/test_registry_model.py
       - name: K03 read-only discovery
         run: python tests/test_discovery_engine.py
+      - name: K04 private storage ledger
+        run: python tests/test_storage_ledger.py
