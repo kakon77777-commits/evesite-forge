@@ -1,0 +1,104 @@
+{
+  "schema_version": "evesite-forge/site-composition/v1",
+  "site_id": "composition-product",
+  "language": "en",
+  "summary": "Synthetic product template example.",
+  "template": "product@1",
+  "pages": [
+    {
+      "id": "index",
+      "title": "Sample Product",
+      "summary": "A static presentation, not a running service.",
+      "modules": [
+        {
+          "id": "features",
+          "module": "features@1",
+          "title": "Features",
+          "config": {
+            "items": [
+              {
+                "title": "Reusable",
+                "body": "Choose built-in versioned modules."
+              },
+              {
+                "title": "Portable",
+                "body": "Static HTML and CSS."
+              }
+            ]
+          }
+        },
+        {
+          "id": "overview",
+          "module": "text@1",
+          "title": "Overview",
+          "config": {
+            "body": "Demonstration only."
+          }
+        },
+        {
+          "id": "faq",
+          "module": "faq@1",
+          "title": "Questions",
+          "config": {
+            "items": [
+              {
+                "question": "Is this a live service?",
+                "answer": "No, synthetic fixture only."
+              }
+            ]
+          }
+        },
+        {
+          "id": "guide",
+          "module": "page-links@1",
+          "title": "Read more",
+          "config": {
+            "items": [
+              {
+                "page_id": "guide",
+                "label": "User guide"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "guide",
+      "title": "Guide",
+      "summary": "Reference material.",
+      "modules": [
+        {
+          "id": "guide",
+          "module": "document@1",
+          "title": "Source document",
+          "config": {
+            "path": "docs/guide.md"
+          }
+        },
+        {
+          "id": "boundary",
+          "module": "notice@1",
+          "title": "Limitations",
+          "config": {
+            "tone": "caution",
+            "body": "Not a production release."
+          }
+        },
+        {
+          "id": "home",
+          "module": "page-links@1",
+          "title": "Back",
+          "config": {
+            "items": [
+              {
+                "page_id": "index",
+                "label": "Home"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -293,9 +293,8 @@ def output_path(value, source_root):
     return target
 
 
-def build(manifest, source_base, output):
-    """Create a new local preview in a private directory; never overwrite."""
-    files, receipt, source_root = prepare(manifest, source_base)
+def write_preview(files, source_root, output):
+    """Shared trusted-renderer output writer; create a fresh private preview only."""
     target = output_path(output, source_root)
     stage = Path(tempfile.mkdtemp(prefix=".esf-k05-", dir=target.parent))
     try:
@@ -311,6 +310,13 @@ def build(manifest, source_base, output):
     finally:
         if stage.exists():
             shutil.rmtree(stage)
+    return target
+
+
+def build(manifest, source_base, output):
+    """Create a new local preview in a private directory; never overwrite."""
+    files, receipt, source_root = prepare(manifest, source_base)
+    write_preview(files, source_root, output)
     return receipt
 
 
