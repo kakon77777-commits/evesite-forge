@@ -287,12 +287,17 @@ def render_page(manifest, spec, page, documents, template, remaining):
     return b"".join(chunks)
 
 
-def prepare(manifest, source_base):
+def load_inputs(manifest, source_base):
     g.manifest_check(manifest)
     projection = g.Projection(manifest, source_base)
     spec = load_json_bytes(projection.read("site.json", g.MAX_SPEC))
     template, docs, counts = validate_spec(spec, manifest)
     documents = {path: g.decode_document(projection.read(path)) for path in sorted(docs)}
+    return spec, documents, projection, template, counts
+
+
+def render_inputs(manifest, inputs):
+    spec, documents, projection, template, counts = inputs
     files = {"style.css": (g.CSS + BASE_CSS + "\n" + template.css + "\n").encode("utf-8")}
     total = len(files["style.css"])
     g.check(total <= g.MAX_ARTIFACT, "generated artifact exceeds total cap")
@@ -312,6 +317,10 @@ def prepare(manifest, source_base):
         "scope": "local-preview-only",
     }
     return files, receipt, projection.root
+
+
+def prepare(manifest, source_base):
+    return render_inputs(manifest, load_inputs(manifest, source_base))
 
 
 def build(manifest, source_base, output):

@@ -243,14 +243,21 @@ def fingerprint(value):
                                      separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
-def prepare(manifest, source_base):
-    """Validate and render in memory. The declared source pin is not verified."""
+def load_inputs(manifest, source_base):
+    """Validate and read the exact bounded projection, without rendering."""
     manifest_check(manifest)
     projection = Projection(manifest, source_base)
     spec = load_json_bytes(projection.read("site.json", MAX_SPEC))
     docs = validate_spec(spec, manifest)
     documents = {path: decode_document(projection.read(path)) for path in sorted(docs)}
+    return spec, documents, projection
+
+
+def render_inputs(manifest, inputs):
+    """Render already-validated inputs; do not reread staged source."""
+    spec, documents, projection = inputs
     files = {"style.css": CSS.encode("utf-8")}
+    check(len(files["style.css"]) <= MAX_ARTIFACT, "generated artifact exceeds total cap")
     total = len(files["style.css"])
     for page in spec["pages"]:
         raw = render_page(manifest, spec, page, documents).encode("utf-8")
@@ -274,6 +281,10 @@ def prepare(manifest, source_base):
         "scope": "local-preview-only",
     }
     return files, receipt, projection.root
+
+
+def prepare(manifest, source_base):
+    return render_inputs(manifest, load_inputs(manifest, source_base))
 
 
 def output_path(value, source_root):
