@@ -52,3 +52,5 @@ jobs:
         run: python tests/test_operator_console.py
       - name: K14 enterprise exchange contracts
         run: python tests/test_exchange.py
+      - name: K15 scoped model-neutral manager tools
+        run: python tests/test_manager_gateway.py

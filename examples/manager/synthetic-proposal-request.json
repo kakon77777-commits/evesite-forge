@@ -1,0 +1,10 @@
+{
+  "schema_version": "evesite-forge/manager-tool-request/v1",
+  "request_id": "sample-request",
+  "tool": "proposal.create",
+  "arguments": {
+    "handle": "site-a",
+    "intent": "review-release",
+    "reason_code": "operator-followup"
+  }
+}
