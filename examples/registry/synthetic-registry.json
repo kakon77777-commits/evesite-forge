@@ -1,0 +1,205 @@
+{
+  "schema_version": "evesite-forge/site-registry/v1",
+  "as_of": "2026-12-15T00:00:00Z",
+  "provenance": {
+    "kind": "synthetic",
+    "reference": "k02-demo"
+  },
+  "sites": [
+    {
+      "manifest": {
+        "schema_version": "evesite-forge/site-manifest/v1",
+        "site_id": "research-a",
+        "title": "Research A",
+        "site_type": "research",
+        "classification": {
+          "purpose": "research",
+          "technology": "static",
+          "audience": "public"
+        },
+        "lifecycle": "operating",
+        "source": {
+          "kind": "git",
+          "visibility": "public",
+          "repository": "example-org/site-source",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "bundle_sha256": null,
+          "root": "research/a"
+        },
+        "projection": {
+          "mode": "none",
+          "files": []
+        },
+        "deployment": {
+          "provider": "none",
+          "strategy": "none",
+          "target_id": null,
+          "mount_path": null
+        },
+        "release": {
+          "request": "none"
+        },
+        "governance": {
+          "policy_id": "synthetic-only",
+          "approval_ref": null,
+          "auto_update_requested": false
+        }
+      },
+      "aliases": [
+        "old-a"
+      ]
+    },
+    {
+      "manifest": {
+        "schema_version": "evesite-forge/site-manifest/v1",
+        "site_id": "research-b",
+        "title": "Research B",
+        "site_type": "research",
+        "classification": {
+          "purpose": "research",
+          "technology": "static",
+          "audience": "public"
+        },
+        "lifecycle": "operating",
+        "source": {
+          "kind": "git",
+          "visibility": "public",
+          "repository": "Example-Org/Site-Source",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "bundle_sha256": null,
+          "root": "research/b"
+        },
+        "projection": {
+          "mode": "none",
+          "files": []
+        },
+        "deployment": {
+          "provider": "none",
+          "strategy": "none",
+          "target_id": null,
+          "mount_path": null
+        },
+        "release": {
+          "request": "none"
+        },
+        "governance": {
+          "policy_id": "synthetic-only",
+          "approval_ref": null,
+          "auto_update_requested": false
+        }
+      },
+      "aliases": []
+    },
+    {
+      "manifest": {
+        "schema_version": "evesite-forge/site-manifest/v1",
+        "site_id": "product-c",
+        "title": "Product C",
+        "site_type": "product",
+        "classification": {
+          "purpose": "commercial",
+          "technology": "static",
+          "audience": "public"
+        },
+        "lifecycle": "candidate",
+        "source": {
+          "kind": "git",
+          "visibility": "public",
+          "repository": "example-org/product-source",
+          "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "bundle_sha256": null,
+          "root": "site"
+        },
+        "projection": {
+          "mode": "none",
+          "files": []
+        },
+        "deployment": {
+          "provider": "none",
+          "strategy": "none",
+          "target_id": null,
+          "mount_path": null
+        },
+        "release": {
+          "request": "none"
+        },
+        "governance": {
+          "policy_id": "synthetic-only",
+          "approval_ref": null,
+          "auto_update_requested": false
+        }
+      },
+      "aliases": []
+    }
+  ],
+  "endpoints": [
+    {
+      "url": "https://EXAMPLE.COM:443/a/",
+      "site_id": "research-a",
+      "kind": "canonical",
+      "audience": "public",
+      "deployment_id": "shared-prod"
+    },
+    {
+      "url": "https://example.com/b/",
+      "site_id": "research-b",
+      "kind": "canonical",
+      "audience": "public",
+      "deployment_id": "shared-prod"
+    },
+    {
+      "url": "https://preview.example.com/a/",
+      "site_id": "research-a",
+      "kind": "preview",
+      "audience": "restricted",
+      "deployment_id": "a-preview"
+    },
+    {
+      "url": "https://example.net/research-a",
+      "site_id": "research-a",
+      "kind": "alias",
+      "audience": "public",
+      "deployment_id": null
+    }
+  ],
+  "domains": [
+    {
+      "domain_name": "example.com",
+      "site_ids": [
+        "research-b",
+        "research-a"
+      ]
+    },
+    {
+      "domain_name": "example.net",
+      "site_ids": [
+        "research-a"
+      ]
+    },
+    {
+      "domain_name": "example.org",
+      "site_ids": []
+    }
+  ],
+  "deployments": [
+    {
+      "deployment_id": "shared-prod",
+      "provider": "github-pages",
+      "target_id": "shared-site-root",
+      "environment": "production",
+      "site_ids": [
+        "research-a",
+        "research-b"
+      ]
+    },
+    {
+      "deployment_id": "a-preview",
+      "provider": "container",
+      "target_id": "a-preview-target",
+      "environment": "preview",
+      "site_ids": [
+        "research-a"
+      ]
+    }
+  ]
+}

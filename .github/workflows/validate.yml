@@ -26,3 +26,5 @@ jobs:
         run: python tests/test_legacy_compat.py
       - name: K01 manifest contract
         run: python tests/test_manifest_contract.py
+      - name: K02 registry model
+        run: python tests/test_registry_model.py
