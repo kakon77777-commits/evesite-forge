@@ -4,3 +4,5 @@
 - K15 adds closed model-neutral JSON contracts, host-bound work handles, fixed tool dispatch, real K12 ticket issue/consume, minimized metadata, proposal-only generation, session-local duplicate guard, sanitized failures and 22 test methods.
 - No actual model integration, remote authentication, OS isolation, durable task queue, general network tools, provider writes or production deployment. K08 HOLD remains. K15 CI unverified at authoring.
 - Next K16: durable bounded task/event lifecycle, idempotency, retry budgets, operator review and escalation; no unauthorized automatic execution.
+
+- Post-submission review: corrected the proposal digest test import, preserved K05 source-root link validation, and defaulted issue/consume timing to live K12 checks rather than a preflight-captured timestamp. No additional test execution claimed.

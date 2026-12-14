@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from core.discovery.engine import digest
 from core.forge import generator as g, pipeline as p
 from core.governance import broker as b, executor as e
 from core.manager import contract as c, gateway as w

@@ -10,7 +10,7 @@ from collections import Counter
 from copy import deepcopy
 from dataclasses import dataclass
 import json
-from pathlib import Path
+from core.forge.generator import local_directory
 import sqlite3
 import threading
 
@@ -66,7 +66,7 @@ class ManagerGateway:
         self._broker, self._executor = broker, executor
         self._principal = identity(principal_id, "principal_id")
         self._session = identity(session_id, "session_id")
-        self._clock = clock or b.utc_now
+        self._clock = clock  # trusted test seam; default broker reads live time
         self._work = {}
         self._seen = set()
         self._lock = threading.RLock()
@@ -96,7 +96,7 @@ class ManagerGateway:
 
     def bind_inspection(self, handle, manifest, source_base, engine, *, grant_id):
         manifest = deepcopy(manifest)
-        source_base = Path(source_base).resolve(strict=True)
+        source_base = local_directory(source_base)
         req, _, _ = e.inspection_input(manifest, source_base, engine,
                                        target_id=self._executor.staging_target_id)
         return self._add(handle, req, grant_id, (manifest, source_base, engine))
@@ -124,13 +124,14 @@ class ManagerGateway:
         # Grant ID and exact request come from the host's sealed binding.
         # Live broker checks happen both on issue and on consume.
         issued = self._broker.issue(w.grant_id, w.request, principal_id=self._principal,
-                                    ttl_seconds=60, now=self._clock())
+                                    ttl_seconds=60, now=self._clock() if self._clock else None)
         if not issued["allowed"]:
             return None, "denied"
         if issued["executor_id"] != self._executor.executor_id:
             return None, "denied"
         token = issued["ticket"]
-        opts = {"ticket": token, "principal_id": self._principal, "now": self._clock()}
+        opts = {"ticket": token, "principal_id": self._principal,
+                "now": self._clock() if self._clock else None}
         op = w.request["operation"]
         if op == "registry.site.read":
             value = self._executor.read_site(*w.args, **opts)
