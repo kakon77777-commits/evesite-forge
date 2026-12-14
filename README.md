@@ -9,6 +9,19 @@ EveSite Forge turns structured theories, products, documents, observatories, and
 
 It began as **Theory Interface Generator v0.1** and now treats theory interfaces as the first reference site type rather than the boundary of the project.
 
+## v2.0 engineering release candidate (development branch)
+
+**K00–K19 engineering CI PASS · Production HOLD · Operational acceptance NOT RUN**
+
+The v0.1 legacy generator and two reference sites remain supported. The v2.0 candidate adds independent site identity/registry, source handoff and generic static generation, private preview/version history, offline release/rollback planning, scoped health observation, imported resource and cost evidence, operator governance, local read-only console, enterprise exchange, model-neutral scoped tools, durable task scheduling and bounded parallel preview builds.
+
+- [Engineering roadmap](docs/K00/ROADMAP.md)
+- [Final acceptance and blockers](docs/K19/ACCEPTANCE.md) · [machine-readable evidence](docs/K19/CI_EVIDENCE.json) · [acceptance matrix](docs/K19/ACCEPTANCE_MATRIX.json)
+- [Local operator handoff](docs/K19/LOCAL_HANDOFF.md)
+- Exact verified engineering commit: `64ff119e1d53dec91a67caac3a13b29ca66da1b5` — [CI 49408702528](https://github.com/kakon77777-commits/evesite-forge/actions/runs/49408702528), **524 test methods, 8/8 synthetic acceptance checkpoints**.
+
+The old live catalog is not this management console. No v2.0 production deployment, real provider receipt, real model integration or public operator endpoint is implied. Keep real inventory, secrets, staging and ledger data outside Git. The development branch remains a draft; do not merge or deploy without independent approval.
+
 ## Core model
 
 ```text

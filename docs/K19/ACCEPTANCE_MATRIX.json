@@ -8,9 +8,20 @@
     "scope": "K00-K18 local/synthetic CI"
   },
   "k19": {
-    "status": "pending-ci-at-authoring",
+    "status": "ci-pass",
     "synthetic_runner": "python -m core.acceptance.synthetic",
-    "test_command": "python tests/test_final_acceptance.py"
+    "test_command": "python tests/test_final_acceptance.py",
+    "tested_commit": "64ff119e1d53dec91a67caac3a13b29ca66da1b5",
+    "ci_run_id": 49408702528,
+    "ci_job_id": 152077769922,
+    "verified_test_methods": 524,
+    "increment_test_methods": 4,
+    "synthetic_checkpoints": {
+      "passed": 8,
+      "failed": 0
+    },
+    "evidence": "CI_EVIDENCE.json",
+    "scope": "synthetic and local source only"
   },
   "benchmark": {
     "run_id": 49407910946,
