@@ -1,0 +1,51 @@
+{
+  "schema_version": "evesite-forge/github-discovery-capture/v1",
+  "scope": {
+    "schema_version": "evesite-forge/github-discovery-scope/v1",
+    "scope_id": "synthetic-exact",
+    "mode": "exact",
+    "owner": null,
+    "owner_type": null,
+    "repositories": [
+      "example-org/site-source",
+      "example-org/product-source",
+      "example-org/empty-source"
+    ],
+    "max_repositories": 10,
+    "page_size": 10,
+    "max_pages": 2,
+    "pages_details": true
+  },
+  "recorded_at": "2026-12-15T00:00:00Z",
+  "repositories": [
+    {
+      "id": 101,
+      "full_name": "example-org/site-source",
+      "visibility": "public",
+      "has_pages": true,
+      "homepage": "https://EXAMPLE.COM:443/a/"
+    },
+    {
+      "id": 102,
+      "full_name": "example-org/product-source",
+      "visibility": "private",
+      "has_pages": false,
+      "homepage": "https://example.com/a/"
+    },
+    {
+      "id": 103,
+      "full_name": "example-org/empty-source",
+      "visibility": "public",
+      "has_pages": false,
+      "homepage": null
+    }
+  ],
+  "pages": [
+    {
+      "repository": "example-org/site-source",
+      "status": "observed",
+      "html_url": "https://example.net/research-a"
+    }
+  ],
+  "coverage": "exact-complete"
+}

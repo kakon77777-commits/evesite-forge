@@ -28,3 +28,5 @@ jobs:
         run: python tests/test_manifest_contract.py
       - name: K02 registry model
         run: python tests/test_registry_model.py
+      - name: K03 read-only discovery
+        run: python tests/test_discovery_engine.py

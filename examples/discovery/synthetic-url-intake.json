@@ -1,0 +1,14 @@
+{
+  "schema_version": "evesite-forge/url-discovery-intake/v1",
+  "scope_id": "synthetic-urls",
+  "recorded_at": "2026-12-15T00:00:00Z",
+  "allowed_hostnames": [
+    "example.com",
+    "example.net"
+  ],
+  "urls": [
+    "https://EXAMPLE.COM:443/a/",
+    "https://example.com/a/",
+    "https://example.net/new-site/"
+  ]
+}
