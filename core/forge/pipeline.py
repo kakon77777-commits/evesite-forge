@@ -245,6 +245,18 @@ class PreviewStore:
             receipt = self.verified(row)
             return {**head, "artifact_directory": "objects/" + head["build_id"], "receipt": receipt}
 
+    def get_generation(self, site_id, generation):
+        """Integrity-checked historical preview; no changes to current pointer."""
+        check(isinstance(site_id, str) and g.SLUG.fullmatch(site_id), "invalid site ID")
+        check(type(generation) is int and generation > 0, "invalid generation")
+        with self.transaction(write=False):
+            row = self.db.execute("""SELECT b.* FROM history h JOIN builds b USING(build_id)
+                WHERE h.site_id=? AND h.generation=?""", (site_id, generation)).fetchone()
+            check(row is not None and row["site_id"] == site_id, "unknown historical preview")
+            receipt = self.verified(row)
+            return {"site_id": site_id, "generation": generation, "build_id": row["build_id"],
+                    "artifact_directory": "objects/" + row["build_id"], "receipt": receipt}
+
     def history(self, site_id):
         check(isinstance(site_id, str) and g.SLUG.fullmatch(site_id), "invalid site ID")
         return [dict(r) for r in self.db.execute(
