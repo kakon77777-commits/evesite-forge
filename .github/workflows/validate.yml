@@ -54,3 +54,5 @@ jobs:
         run: python tests/test_exchange.py
       - name: K15 scoped model-neutral manager tools
         run: python tests/test_manager_gateway.py
+      - name: K16 durable task and event scheduler
+        run: python tests/test_task_scheduler.py

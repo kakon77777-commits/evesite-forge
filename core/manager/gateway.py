@@ -120,6 +120,36 @@ class ManagerGateway:
                 "enqueued": False, "execution_authorized": False}
         return {**body, "proposal_id": digest(body)}
 
+    def task_subject(self, proposal):
+        """Trusted host-only check of a K15 proposal against a sealed binding.
+
+        Digest equality is not evidence of model identity. The host must supply
+        the authenticated session and mediate all intake; no grant IDs returned.
+        """
+        with self._lock:
+            c.check(isinstance(proposal, dict), "invalid proposal")
+            handle = proposal.get("subject_handle")
+            c.check(isinstance(handle, str) and handle in self._work, "subject unavailable")
+            w = self._work[handle]
+            args = {"handle": handle, "intent": proposal.get("intent"),
+                    "reason_code": proposal.get("reason_code")}
+            c.validate_request({"schema_version": c.REQUEST, "request_id": "host-task-check",
+                                "tool": "proposal.create", "arguments": args})
+            c.check(proposal == self._proposal(w, args), "proposal binding mismatch")
+            self._sealed = True
+            return {"principal_id": self._principal, "session_id": self._session,
+                    "capability_request": deepcopy(w.request)}
+
+    def event_proposal(self, handle, intent, reason_code):
+        """Trusted host-only event translation; no execution or grant issuance."""
+        args = {"handle": handle, "intent": intent, "reason_code": reason_code}
+        c.validate_request({"schema_version": c.REQUEST, "request_id": "host-event",
+                            "tool": "proposal.create", "arguments": args})
+        with self._lock:
+            c.check(handle in self._work, "subject unavailable")
+            self._sealed = True
+            return self._proposal(self._work[handle], args)
+
     def _execute(self, w):
         # Grant ID and exact request come from the host's sealed binding.
         # Live broker checks happen both on issue and on consume.
