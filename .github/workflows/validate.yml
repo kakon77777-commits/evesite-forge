@@ -56,3 +56,5 @@ jobs:
         run: python tests/test_manager_gateway.py
       - name: K16 durable task and event scheduler
         run: python tests/test_task_scheduler.py
+      - name: K17 portable source handoff and intake
+        run: python tests/test_source_handoff.py
