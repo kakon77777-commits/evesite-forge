@@ -50,3 +50,5 @@ jobs:
         run: python tests/test_governance.py
       - name: K13 private operator console
         run: python tests/test_operator_console.py
+      - name: K14 enterprise exchange contracts
+        run: python tests/test_exchange.py
