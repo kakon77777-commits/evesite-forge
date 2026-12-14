@@ -62,3 +62,7 @@ jobs:
         run: python tests/test_parallel_management.py
       - name: K18 synthetic parallel preview benchmark
         run: python scripts/benchmark_parallel_previews.py
+      - name: K19 end-to-end synthetic acceptance
+        run: python tests/test_final_acceptance.py
+      - name: K19 synthetic acceptance evidence
+        run: python -m core.acceptance.synthetic

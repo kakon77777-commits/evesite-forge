@@ -178,7 +178,22 @@ def render(data):
             [esc(x["at"]),esc(x["event"]),esc(x["reason"]),esc(x["principal_id"]),esc(x["executor_id"])]
             for x in audit["data"]["events"]])
     governance=block("governance","權限稽核（唯讀）",content)
-    tasks=block("tasks","任務管理",'<p class="hint">K16 才建立任務帳本；目前不顯示虛構任務數量。所有正式部署操作維持 HOLD。</p>')
+    task_view=data["tasks"]
+    content=state_view(task_view)
+    if task_view["data"] is not None:
+        item=task_view["data"]
+        budget=item["budget"]
+        concurrency=item["concurrency"]
+        content=(f'<p>已登錄任務：{esc(item["total"])}｜UTC {esc(budget["day_utc"])} 嘗試預算：'
+                 f'{esc(budget["attempts_spent"])} / {esc(budget["attempt_limit"])}'
+                 f'｜執行中：{esc(concurrency["running"])} / {esc(concurrency["max_parallel_sites"])}</p>'
+                 +table(["狀態","數量"],[[esc(k),esc(v)] for k,v in item["counts"].items()])
+                 +'<h3>隔離網站</h3>'+table(["網站 ID"],[[esc(x)] for x in concurrency["quarantined_site_ids"]])
+                 +'<h3>近期任務</h3>'+table(["網站","意圖","狀態","嘗試次數","原因"],[
+                     [esc(x["site_id"]),esc(x["intent"]),esc(x["state"]),esc(x["attempts"]),esc(x["reason"])]
+                     for x in item["items"]]))
+    content+='<p class="hint">K16/K18 任務帳本唯讀；無背景執行、無任務核准或發布操作。</p>'
+    tasks=block("tasks","任務管理",content)
     nav="".join(f'<a href="#{i}">{title}</a>' for i,title in (
         ("overview","總覽"),("sites","網站"),("versions","版本"),("candidates","候選"),
         ("releases","發布"),("health","健康"),("resources","資源"),("governance","治理"),("tasks","任務")))

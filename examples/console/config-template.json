@@ -7,5 +7,6 @@
   "health_db": null,
   "health_scope": null,
   "resources_db": null,
-  "governance_db": null
+  "governance_db": null,
+  "tasks_db": null
 }

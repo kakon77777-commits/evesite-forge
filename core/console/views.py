@@ -22,6 +22,7 @@ from core.registry.model import identity, normalize, statistics
 from core.release import ledger as release
 from core.resources import ledger as resources
 from core.storage import ledger as assets
+from core.tasks import ledger as tasks
 
 CONFIG = "evesite-forge/operator-console/v1"
 PATHS = ("registry_db", "preview_store", "release_db", "health_db",
@@ -53,13 +54,15 @@ def private_file(path):
 
 
 def normalize_config(value):
-    check(isinstance(value, dict) and set(value) == {"schema_version", "scope", *PATHS},
+    required = {"schema_version", "scope", *PATHS}
+    check(isinstance(value, dict) and set(value) in (required, required | {"tasks_db"}),
           "invalid console configuration")
     check(value["schema_version"] == CONFIG and value["scope"] == "operator-all-registered",
           "explicit operator scope required")
-    result = dict(value)
-    for key in PATHS:
-        raw = value[key]
+    result = {**value, "tasks_db": value.get("tasks_db")}
+    for key in (*PATHS, "tasks_db"):
+
+        raw = result[key]
         if raw is None:
             check(key != "registry_db", "registry database required")
             continue
@@ -223,6 +226,29 @@ class Dashboard:
                 ORDER BY seq DESC LIMIT ?""", (MAX_ROWS,)).fetchall()
             return {"events": [dict(row) for row in rows], "limit": MAX_ROWS}
 
+    def _tasks(self, now):
+        # Never initialize/migrate a ledger through the console, or expose
+        # grants, task subject binding, claim ID, raw response or task key.
+        with readonly(self.config["tasks_db"], tasks.APP_ID, tasks.VERSION) as db:
+            view = read_adapter(tasks.TaskLedger, db)
+            db.execute("BEGIN")
+            try:
+                summary = view.summary(as_of=now, limit=MAX_ROWS)
+                result = {"total": summary["total"], "counts": summary["counts"],
+                          "budget": summary["budget"], "concurrency": summary["concurrency"],
+                          "items": [{"site_id": row["proposal"]["site_id"],
+                                     "intent": row["proposal"]["intent"],
+                                     **{k: row[k] for k in ("task_id","state","revision","attempts",
+                                                           "max_attempts","updated_at","reason")}}
+                                    for row in summary["items"]],
+                          "limit": MAX_ROWS, "automatic_background_execution": False}
+                db.execute("COMMIT")
+                return result
+            except BaseException:
+                if db.in_transaction:
+                    db.execute("ROLLBACK")
+                raise
+
     def overview(self, *, q="", site_type="", lifecycle="", site_id=None, now=None):
         opts = query_options(q,site_type,lifecycle,site_id)
         now = now or utc_now()
@@ -260,6 +286,8 @@ class Dashboard:
         else:
             resource_view = section(config["resources_db"],lambda:self._resources(snapshot,now))
             health_view = section(config["health_db"],lambda:self._health(snapshot,now,site_id))
+        task_view = section(config["tasks_db"], lambda:self._tasks(now))
+        task_view["total"] = task_view["data"]["total"] if task_view["data"] is not None else None
         return {"schema_version":"evesite-forge/operator-overview/v1","as_of":now,
                 "scope":"operator-all-registered","read_only":True,
                 "registry_revision":record["revision"] if record else 0,
@@ -270,6 +298,6 @@ class Dashboard:
                 "selected_site":selected,"candidates":{"total":candidate_result["total"],"items":candidates,"limit":MAX_ROWS},
                 "preview":preview,"release":section(config["release_db"],lambda:self._release(site_id)),
                 "health":health_view,"resources":resource_view,"audit":section(config["governance_db"],self._audit),
-                "tasks":{"state":"not-implemented","total":None},
+                "tasks":task_view,
                 "verified_production_release":None,"verified_live_websites":None,
                 "external_execution_authorized":False}
