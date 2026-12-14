@@ -1,0 +1,25 @@
+{
+  "schema_version": "evesite-forge/static-site/v1",
+  "site_id": "sample-research",
+  "language": "zh-Hant",
+  "summary": "合成研究網站範例。",
+  "pages": [
+    {
+      "id": "index",
+      "title": "研究摘要",
+      "summary": "僅供離線驗收，並非真實研究成果。",
+      "blocks": [
+        {
+          "kind": "text",
+          "title": "研究命題",
+          "body": "以結構化資料生成可閱讀的研究介面。"
+        },
+        {
+          "kind": "document",
+          "title": "原文展示",
+          "path": "notes/summary.txt"
+        }
+      ]
+    }
+  ]
+}

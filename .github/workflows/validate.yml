@@ -32,3 +32,5 @@ jobs:
         run: python tests/test_discovery_engine.py
       - name: K04 private storage ledger
         run: python tests/test_storage_ledger.py
+      - name: K05 generic static forge
+        run: python tests/test_generic_forge.py
