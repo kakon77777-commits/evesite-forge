@@ -46,3 +46,5 @@ jobs:
         run: python tests/test_health_monitor.py
       - name: K11 resource inventory and cost ledger
         run: python tests/test_resource_inventory.py
+      - name: K12 capability broker and executor gate
+        run: python tests/test_governance.py
