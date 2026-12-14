@@ -24,3 +24,5 @@ jobs:
         run: python scripts/build_all.py
       - name: K00 legacy compatibility
         run: python tests/test_legacy_compat.py
+      - name: K01 manifest contract
+        run: python tests/test_manifest_contract.py
