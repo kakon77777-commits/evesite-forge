@@ -22,3 +22,5 @@ jobs:
         run: python tests/validate_examples.py
       - name: Rebuild reference sites
         run: python scripts/build_all.py
+      - name: K00 legacy compatibility
+        run: python tests/test_legacy_compat.py

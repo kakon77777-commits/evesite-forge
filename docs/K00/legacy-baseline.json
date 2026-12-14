@@ -1,0 +1,49 @@
+{
+  "schema": "evesite-forge/legacy-baseline/v1",
+  "as_of": "2026-12-15",
+  "source": {
+    "repository": "kakon77777-commits/evesite-forge",
+    "commit": "5a938952216bdcf8f9d77531faeb506d755e2ff4",
+    "tree": "2b6eb169539ac62c8e7990d635e86557d4c196d1",
+    "visibility": "public"
+  },
+  "reference_sites": [
+    {
+      "id": "gwsm",
+      "route": "sites/gwsm/",
+      "interactive": "weighted-risk",
+      "documents": [
+        "docs/GWSM_v0.1.md",
+        "docs/LIMITATIONS.md"
+      ]
+    },
+    {
+      "id": "theory-interface",
+      "route": "sites/theory-interface/",
+      "interactive": "maturity-ladder",
+      "documents": [
+        "docs/Theory_Interface_Transformation_v1.0.md",
+        "docs/Theory_Interface_Schema_v0.1.md"
+      ]
+    }
+  ],
+  "legacy_git_blobs": {
+    "core/generator/generate_site.py": "d9ccda0efc0e382c87e04bad92416be12b0d827a",
+    "scripts/build_all.py": "ec23afd1ddc25f7ad5f97f1d972e567abdab893f",
+    "tests/validate_examples.py": "ec20c600b9b013f1ad0c4f2a5a1c258ee3885ecb",
+    "registry/site-group.json": "2f9323af8458130c7f7c0c63fdb5c3704b870891",
+    "examples/gwsm/theory.json": "ce2611e6ccbcc777c5e2a3c90b57578285c827c7",
+    "examples/theory-interface/theory.json": "a6f921a2a6ddc152cc1ba466a83c2b9bff84fe33",
+    "public/index.html": "31885f7733cadda32188c11951b6129ebd9e4a06",
+    ".github/workflows/deploy-pages.yml": "b6580cc3f58865f9f44169a247c74e4c1d2e02ae"
+  },
+  "historical_deployment": {
+    "status": "recorded_not_reverified",
+    "receipt": "deployment/LAST_SUCCESS.md",
+    "commit": "e88aaac11a836a1fb0e6b516f870b1f158a47327",
+    "url": "https://kakon77777-commits.github.io/evesite-forge/",
+    "utc": "2026-07-24T06:42:01Z"
+  },
+  "runtime_validation": "not_run_at_authoring",
+  "note": "Git blob identifiers record the historical source, not an ongoing freeze on code. No current deployment or health claim."
+}
