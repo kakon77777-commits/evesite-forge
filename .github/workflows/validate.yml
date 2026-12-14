@@ -38,3 +38,5 @@ jobs:
         run: python tests/test_composition.py
       - name: K07 incremental preview pipeline
         run: python tests/test_preview_pipeline.py
+      - name: K08 offline release planner
+        run: python tests/test_release_planner.py
