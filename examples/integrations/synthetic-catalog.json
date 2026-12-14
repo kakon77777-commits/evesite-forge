@@ -1,0 +1,24 @@
+{
+  "schema": "evemisslab-project-catalog/v0.1",
+  "generated": "2026-12-15",
+  "generated_by": "synthetic",
+  "organization": "example-org",
+  "categories": [],
+  "families": [],
+  "repositories": [
+    {
+      "full_name": "Example-Org/Site-Source",
+      "canonical_website": "https://EXAMPLE.COM:443/a/",
+      "description": "DO-NOT-EXPORT synthetic private-like field",
+      "maintainer": "DO-NOT-EXPORT"
+    },
+    {
+      "full_name": "example-org/product-source",
+      "canonical_website": null
+    },
+    {
+      "full_name": "outside-org/unrelated",
+      "canonical_website": "https://example.net/"
+    }
+  ]
+}

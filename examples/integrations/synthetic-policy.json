@@ -1,0 +1,63 @@
+{
+  "schema_version": "evesite-forge/exchange-policy/v1",
+  "policy_id": "synthetic-exchange",
+  "issuers": [
+    {
+      "issuer_id": "catalog",
+      "role": "asset-catalog",
+      "site_ids": [],
+      "repositories": [
+        "example-org/site-source",
+        "example-org/product-source"
+      ]
+    },
+    {
+      "issuer_id": "research",
+      "role": "research-publication",
+      "site_ids": [
+        "research-a"
+      ],
+      "repositories": []
+    },
+    {
+      "issuer_id": "software",
+      "role": "software-release",
+      "site_ids": [
+        "research-a"
+      ],
+      "repositories": []
+    },
+    {
+      "issuer_id": "design",
+      "role": "design-library",
+      "site_ids": [
+        "research-a"
+      ],
+      "repositories": []
+    },
+    {
+      "issuer_id": "capability",
+      "role": "capability-library",
+      "site_ids": [
+        "research-a"
+      ],
+      "repositories": []
+    },
+    {
+      "issuer_id": "compliance",
+      "role": "compliance-review",
+      "site_ids": [
+        "research-a"
+      ],
+      "repositories": []
+    },
+    {
+      "issuer_id": "security",
+      "role": "security-review",
+      "site_ids": [
+        "research-a"
+      ],
+      "repositories": []
+    }
+  ]
+}

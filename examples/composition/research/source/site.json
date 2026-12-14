@@ -1,0 +1,77 @@
+{
+  "schema_version": "evesite-forge/site-composition/v1",
+  "site_id": "composition-research",
+  "language": "zh-Hant",
+  "summary": "合成研究展示，非真實研究數據。",
+  "template": "research@1",
+  "pages": [
+    {
+      "id": "index",
+      "title": "研究摘要",
+      "summary": "模組化研究介面。",
+      "modules": [
+        {
+          "id": "thesis",
+          "module": "text@1",
+          "title": "研究命題",
+          "config": {
+            "body": "展示可重用的結構化研究介面。"
+          }
+        },
+        {
+          "id": "metrics",
+          "module": "metrics@1",
+          "title": "合成指標",
+          "config": {
+            "items": [
+              {
+                "label": "樣本",
+                "value": "3",
+                "note": "合成示例，非實測數據"
+              }
+            ]
+          }
+        },
+        {
+          "id": "results",
+          "module": "table@1",
+          "title": "示例表格",
+          "config": {
+            "caption": "合成測試資料",
+            "columns": [
+              "項目",
+              "狀態"
+            ],
+            "rows": [
+              [
+                "A",
+                "待驗證"
+              ],
+              [
+                "B",
+                "示例"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "source",
+          "module": "document@1",
+          "title": "原文",
+          "config": {
+            "path": "notes/source.txt"
+          }
+        },
+        {
+          "id": "limits",
+          "module": "notice@1",
+          "title": "研究邊界",
+          "config": {
+            "tone": "info",
+            "body": "不可視為已驗證結論。"
+          }
+        }
+      ]
+    }
+  ]
+}

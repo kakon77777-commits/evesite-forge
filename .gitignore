@@ -3,3 +3,13 @@ __pycache__/
 .DS_Store
 .env
 .venv/
+
+# Private operational artifacts (must also remain outside checkout)
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-*
+*.sqlite3-*
+*.db-*
+local-data/
+private-data/

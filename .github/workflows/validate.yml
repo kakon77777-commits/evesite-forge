@@ -22,3 +22,47 @@ jobs:
         run: python tests/validate_examples.py
       - name: Rebuild reference sites
         run: python scripts/build_all.py
+      - name: K00 legacy compatibility
+        run: python tests/test_legacy_compat.py
+      - name: K01 manifest contract
+        run: python tests/test_manifest_contract.py
+      - name: K02 registry model
+        run: python tests/test_registry_model.py
+      - name: K03 read-only discovery
+        run: python tests/test_discovery_engine.py
+      - name: K04 private storage ledger
+        run: python tests/test_storage_ledger.py
+      - name: K05 generic static forge
+        run: python tests/test_generic_forge.py
+      - name: K06 template and module composition
+        run: python tests/test_composition.py
+      - name: K07 incremental preview pipeline
+        run: python tests/test_preview_pipeline.py
+      - name: K08 offline release planner
+        run: python tests/test_release_planner.py
+      - name: K09 release history and rollback rehearsal
+        run: python tests/test_release_ledger.py
+      - name: K10 scoped health observations
+        run: python tests/test_health_monitor.py
+      - name: K11 resource inventory and cost ledger
+        run: python tests/test_resource_inventory.py
+      - name: K12 capability broker and executor gate
+        run: python tests/test_governance.py
+      - name: K13 private operator console
+        run: python tests/test_operator_console.py
+      - name: K14 enterprise exchange contracts
+        run: python tests/test_exchange.py
+      - name: K15 scoped model-neutral manager tools
+        run: python tests/test_manager_gateway.py
+      - name: K16 durable task and event scheduler
+        run: python tests/test_task_scheduler.py
+      - name: K17 portable source handoff and intake
+        run: python tests/test_source_handoff.py
+      - name: K18 bounded parallel management
+        run: python tests/test_parallel_management.py
+      - name: K18 synthetic parallel preview benchmark
+        run: python scripts/benchmark_parallel_previews.py
+      - name: K19 end-to-end synthetic acceptance
+        run: python tests/test_final_acceptance.py
+      - name: K19 synthetic acceptance evidence
+        run: python -m core.acceptance.synthetic

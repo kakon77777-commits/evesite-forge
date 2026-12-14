@@ -1,0 +1,41 @@
+{
+  "schema_version": "evesite-forge/site-manifest/v1",
+  "site_id": "composition-product",
+  "title": "Sample Product",
+  "site_type": "product",
+  "classification": {
+    "purpose": "commercial",
+    "technology": "static",
+    "audience": "public"
+  },
+  "lifecycle": "candidate",
+  "source": {
+    "kind": "git",
+    "visibility": "public",
+    "repository": "example-org/synthetic-composition",
+    "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "bundle_sha256": null,
+    "root": "source"
+  },
+  "projection": {
+    "mode": "allowlist",
+    "files": [
+      "site.json",
+      "docs/guide.md"
+    ]
+  },
+  "deployment": {
+    "provider": "local",
+    "strategy": "local",
+    "target_id": "synthetic-preview",
+    "mount_path": null
+  },
+  "release": {
+    "request": "preview"
+  },
+  "governance": {
+    "policy_id": "synthetic-only",
+    "approval_ref": null,
+    "auto_update_requested": false
+  }
+}

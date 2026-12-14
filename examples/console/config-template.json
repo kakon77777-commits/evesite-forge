@@ -1,0 +1,12 @@
+{
+  "schema_version": "evesite-forge/operator-console/v1",
+  "scope": "operator-all-registered",
+  "registry_db": "/private/esf/assets.sqlite3",
+  "preview_store": null,
+  "release_db": null,
+  "health_db": null,
+  "health_scope": null,
+  "resources_db": null,
+  "governance_db": null,
+  "tasks_db": null
+}

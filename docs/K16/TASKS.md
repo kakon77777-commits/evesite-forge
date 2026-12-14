@@ -1,0 +1,25 @@
+# K16 — Durable task and event scheduler v1
+
+## Scope
+Explicit trusted-host intake, operator-reviewed task queue, atomic reservations, bounded local retry, attempt budget, escalation and transition history. No daemon, recurring schedule, autonomous model calls, external actions or provider deployment. K08 HOLD and K12 live grant checks remain mandatory. The scheduler cannot create a grant. K15 direct tools remain separately governed by K12; K16 budgets apply only to tasks dispatched via this ledger, not to every direct K15 call.
+
+## Intake and identity
+Trusted host calls TaskLedger.submit(gateway, proposal) with a K15 proposal. Gateway.task_subject checks exact proposal against sealed handle, session, principal and request binding. The host must authenticate the principal and mediate intake; digest equality is not authentication of a model's utterance. Persist exact proposal and minimized subject (no grant ID, token, source path or credential). Task ID binds proposal, host principal/session, capability request and optional event key. Identical intake is idempotent. Host-only event intake accepts event_id/source_id/kind/occurred_at/handle. Event kinds routine-review and version-check map to the handle's local operation; stale-evidence/reported-anomaly propose health observation, release-review/rollback-review propose review. Event source is a declared trusted-host reference, not independent sensor evidence; future events rejected; event key source+ID is immutable, conflicting replay rejected. Each new event yields a distinct proposed task, not automatic execution. No automatic K10/K11 event generation yet.
+
+## Review
+Separate random operator key (32–128 bytes, high entropy; never reuse test key or model credential). Local private DB and key outside Git, POSIX owner-only, Windows ACL manual. Initialization fixes policy: daily_attempt_limit 1–1000, lease_seconds 10–120, retry_delay_seconds 30–900. Review requires operator key, actor reference and expected revision. approve requires max_attempts 1–3 and explicit UTC not_before/deadline within 24h from review. Only matching K15 read-site/read-preview/inspect-preview intents can queue; others escalate. reject or cancel is terminal. No cancellation of running attempt or automatic reapproval. Key hash is not human identity authentication. Existing trusted OS/process boundary required.
+
+## Lifecycle
+proposed -> queued -> running -> succeeded / retry-wait / escalated. Proposed may be rejected/cancelled/escalated; queued/retry-wait may be cancelled/escalated. Each transition is appended with monotonic revision and actor/reason. Claim transaction checks due time, deadline, daily UTC attempt budget and exact gateway host subject; one active attempt globally in the ledger. Reservation spends attempt even if interrupted, never refunded. run_once is explicit trusted-host call; one fixed K15 tool request per claim, unique request ID, live K12 issue/consume, no raw response persisted, only SHA-256 and status. Denials/rejections escalate immediately; sanitized operation-unavailable failure may retry after fixed delay if within attempt/deadline budget. No auto replay after ambiguous outcome. An expired running lease is escalated as attempt-outcome-unknown, queued deadlines escalate; stale completions rejected. Expiry is not cancellation of an in-flight operation; no hard real-time guarantees or exactly-once external side effects. No cross-DB transaction with broker; a crash after ticket consumption but before result commit is ambiguous. Host must not retry run_once for an unresolved claim. Only nonpersistent reads/in-memory inspection currently available. Reconstitute gateway with same authenticated principal/session and exact binding to resume queued tasks; grants still rechecked. A changed subject cannot claim, remains queued until expiry/operator action. Max 10,000 persisted tasks, no automatic GC. Budget is attempt count, not money, CPU, wall time or tokens. No parallel processing yet.
+
+## Local operator commands
+Create independent private high-entropy key, then (replace paths):
+```sh
+python -m core.tasks.ledger --db /private/tasks.sqlite3 init --policy examples/tasks/synthetic-policy.json --operator-key-file /private/tasks.key
+python -m core.tasks.ledger --db /private/tasks.sqlite3 summary
+python -m core.tasks.ledger --db /private/tasks.sqlite3 review <task-id> --review /private/review.json --operator-key-file /private/tasks.key --actor operator-test
+python -m core.tasks.ledger --db /private/tasks.sqlite3 history <task-id>
+python -m core.tasks.ledger --db /private/tasks.sqlite3 recover
+python tests/test_task_scheduler.py
+```
+Review JSON schema evesite-forge/task-review/v1 with expected_revision, decision, max_attempts, not_before, deadline; reject requires null budget/window. CLI is local operator-only, no AI access; submit/ingest_event/run_once require trusted configured gateway Python host. Tests use synthetic stores and actual K12 permits, no remote network. No automatic scheduling or real organizational data. K13 optional task view can read counts/history without controlling queue. 

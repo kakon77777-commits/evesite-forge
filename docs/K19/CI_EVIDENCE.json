@@ -1,0 +1,235 @@
+{
+  "schema_version": "evesite-forge/ci-evidence/v1",
+  "source": {
+    "tested_commit": "64ff119e1d53dec91a67caac3a13b29ca66da1b5",
+    "run_id": 49408702528,
+    "job_id": 152077769922,
+    "conclusion": "success",
+    "workflow": "Validate",
+    "url": "https://github.com/kakon77777-commits/evesite-forge/actions/runs/49408702528"
+  },
+  "test_suites": [
+    {
+      "round": "K00",
+      "executed": 5
+    },
+    {
+      "round": "K01",
+      "executed": 24
+    },
+    {
+      "round": "K02",
+      "executed": 29
+    },
+    {
+      "round": "K03",
+      "executed": 26
+    },
+    {
+      "round": "K04",
+      "executed": 32
+    },
+    {
+      "round": "K05",
+      "executed": 34
+    },
+    {
+      "round": "K06",
+      "executed": 36
+    },
+    {
+      "round": "K07",
+      "executed": 29
+    },
+    {
+      "round": "K08",
+      "executed": 33
+    },
+    {
+      "round": "K09",
+      "executed": 32
+    },
+    {
+      "round": "K10",
+      "executed": 37
+    },
+    {
+      "round": "K11",
+      "executed": 38
+    },
+    {
+      "round": "K12",
+      "executed": 31
+    },
+    {
+      "round": "K13",
+      "executed": 17
+    },
+    {
+      "round": "K14",
+      "executed": 25
+    },
+    {
+      "round": "K15",
+      "executed": 22
+    },
+    {
+      "round": "K16",
+      "executed": 26
+    },
+    {
+      "round": "K17",
+      "executed": 26
+    },
+    {
+      "round": "K18",
+      "executed": 18
+    },
+    {
+      "round": "K19",
+      "executed": 4
+    }
+  ],
+  "total_test_methods": 524,
+  "synthetic_acceptance": {
+    "actual_deployments": 0,
+    "actual_external_site_observations": 0,
+    "actual_model_connections": 0,
+    "checks": [
+      {
+        "evidence": {
+          "live_verified": false,
+          "reference_manifests": 2
+        },
+        "id": "legacy-source-compatibility",
+        "status": "pass"
+      },
+      {
+        "evidence": {
+          "build_id": "fb4d2133418c9cdb9587c5625d8963379035edc6473960f6a6eb4b54deeb8725",
+          "cache_hit": true,
+          "producer_authenticated": false,
+          "source_bundle_verified": true
+        },
+        "id": "handoff-and-preview",
+        "status": "pass"
+      },
+      {
+        "evidence": {
+          "external_requests": 0,
+          "preview_generation": 2,
+          "rehearsal_generation": 3,
+          "release_versions": 2,
+          "verified_production_release": null
+        },
+        "id": "release-rehearsal-and-rollback",
+        "status": "pass"
+      },
+      {
+        "evidence": {
+          "authenticated": false,
+          "fresh_review_claims": 2,
+          "release_status": "hold"
+        },
+        "id": "enterprise-exchange",
+        "status": "pass"
+      },
+      {
+        "evidence": {
+          "mocked_health_responses": 2,
+          "verified_live_websites": null,
+          "verified_total_cost": null
+        },
+        "id": "health-and-resource-evidence",
+        "status": "pass"
+      },
+      {
+        "evidence": {
+          "actual_model_provider": null,
+          "attempts_spent": 2,
+          "escalated_after_revocation": 1,
+          "succeeded": 1
+        },
+        "id": "manager-task-and-governance",
+        "status": "pass"
+      },
+      {
+        "evidence": {
+          "counts": {
+            "cache_hits": 1,
+            "failed": 0,
+            "ok": 2,
+            "rendered": 1
+          },
+          "elapsed_ms": 9.734
+        },
+        "id": "parallel-mixed-engines",
+        "status": "pass"
+      },
+      {
+        "evidence": {
+          "read_only": true,
+          "registered_sites": 4,
+          "rendered_html": true,
+          "tasks": 2
+        },
+        "id": "integrated-operator-console",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "failed": 0,
+      "passed": 8
+    },
+    "operational_acceptance": "not-run",
+    "production_authorized": false,
+    "production_status": "hold",
+    "schema_version": "evesite-forge/synthetic-acceptance/v1",
+    "scope": "synthetic-and-local-source-only"
+  },
+  "benchmark_rerun": {
+    "scope": "synthetic-local-timings",
+    "results": [
+      {
+        "workers": 1,
+        "cold_ms": 104.389,
+        "warm_ms": 43.525,
+        "sites": 24,
+        "cold_counts": {
+          "ok": 24,
+          "failed": 0,
+          "cache_hits": 0,
+          "rendered": 24
+        },
+        "warm_counts": {
+          "ok": 24,
+          "failed": 0,
+          "cache_hits": 24,
+          "rendered": 0
+        }
+      },
+      {
+        "workers": 4,
+        "cold_ms": 232.184,
+        "warm_ms": 97.878,
+        "sites": 24,
+        "cold_counts": {
+          "ok": 24,
+          "failed": 0,
+          "cache_hits": 0,
+          "rendered": 24
+        },
+        "warm_counts": {
+          "ok": 24,
+          "failed": 0,
+          "cache_hits": 24,
+          "rendered": 0
+        }
+      }
+    ],
+    "artifact_equivalence": true,
+    "speedup_threshold": null,
+    "deployed": false
+  },
+  "scope": "exact tested engineering revision; not production acceptance"
+}

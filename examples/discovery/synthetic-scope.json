@@ -1,0 +1,16 @@
+{
+  "schema_version": "evesite-forge/github-discovery-scope/v1",
+  "scope_id": "synthetic-exact",
+  "mode": "exact",
+  "owner": null,
+  "owner_type": null,
+  "repositories": [
+    "example-org/site-source",
+    "example-org/product-source",
+    "example-org/empty-source"
+  ],
+  "max_repositories": 10,
+  "page_size": 10,
+  "max_pages": 2,
+  "pages_details": true
+}

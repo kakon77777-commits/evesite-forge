@@ -1,0 +1,40 @@
+{
+  "schema_version": "evesite-forge/site-manifest/v1",
+  "site_id": "invalid-production",
+  "title": "Synthetic research website",
+  "site_type": "research",
+  "classification": {
+    "purpose": "research",
+    "technology": "static",
+    "audience": "public"
+  },
+  "lifecycle": "candidate",
+  "source": {
+    "kind": "git",
+    "visibility": "public",
+    "repository": "example-org/example-research",
+    "revision": "main",
+    "bundle_sha256": null,
+    "root": "site"
+  },
+  "projection": {
+    "mode": "allowlist",
+    "files": [
+      "../private.md"
+    ]
+  },
+  "deployment": {
+    "provider": "github-pages",
+    "strategy": "subpath",
+    "target_id": "synthetic-preview",
+    "mount_path": "research/sample"
+  },
+  "release": {
+    "request": "production"
+  },
+  "governance": {
+    "policy_id": "public-research",
+    "approval_ref": null,
+    "auto_update_requested": false
+  }
+}

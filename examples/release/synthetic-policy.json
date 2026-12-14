@@ -1,0 +1,20 @@
+{
+  "schema_version": "evesite-forge/release-policy/v1",
+  "policy_id": "synthetic-release-policy",
+  "targets": [
+    {
+      "target_id": "synthetic-pages",
+      "provider": "github-pages",
+      "strategy": "subdomain",
+      "environment": "production",
+      "mount_path": null,
+      "scope": "dedicated-root",
+      "destination": {
+        "repository": "example-org/synthetic-pages"
+      },
+      "allowed_site_ids": [
+        "sample-product"
+      ]
+    }
+  ]
+}

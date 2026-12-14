@@ -1,0 +1,6 @@
+{
+  "schema_version": "evesite-forge/task-policy/v1",
+  "daily_attempt_limit": 20,
+  "lease_seconds": 60,
+  "retry_delay_seconds": 60
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "evesite-forge/acceptance-matrix/v1",
+  "baseline_commit": "78cd834e6581a99fc12f515db1df754de0d60451",
+  "baseline_ci": {
+    "run_id": 49407910946,
+    "conclusion": "success",
+    "verified_test_methods": 520,
+    "scope": "K00-K18 local/synthetic CI"
+  },
+  "k19": {
+    "status": "ci-pass",
+    "synthetic_runner": "python -m core.acceptance.synthetic",
+    "test_command": "python tests/test_final_acceptance.py",
+    "tested_commit": "64ff119e1d53dec91a67caac3a13b29ca66da1b5",
+    "ci_run_id": 49408702528,
+    "ci_job_id": 152077769922,
+    "verified_test_methods": 524,
+    "increment_test_methods": 4,
+    "synthetic_checkpoints": {
+      "passed": 8,
+      "failed": 0
+    },
+    "evidence": "CI_EVIDENCE.json",
+    "scope": "synthetic and local source only"
+  },
+  "benchmark": {
+    "run_id": 49407910946,
+    "job_id": 152074988600,
+    "sites": 24,
+    "one_worker": {
+      "cold_ms": 123.088,
+      "warm_ms": 71.958
+    },
+    "four_workers": {
+      "cold_ms": 251.829,
+      "warm_ms": 144.594
+    },
+    "all_success": true,
+    "artifact_equivalence": true,
+    "scope": "single synthetic run; not production speedup"
+  },
+  "operational_acceptance": {
+    "status": "not-run",
+    "items": [
+      {
+        "id": "actual-site-scope-and-ownership",
+        "status": "not-authorized-for-live-test"
+      },
+      {
+        "id": "real-registry-and-private-upstream-intake",
+        "status": "not-run"
+      },
+      {
+        "id": "actual-dns-tls-cost-and-health",
+        "status": "not-run"
+      },
+      {
+        "id": "host-authenticated-model-transport-and-isolation",
+        "status": "not-implemented"
+      },
+      {
+        "id": "actual-source-attestation-and-provider-execution",
+        "status": "not-implemented"
+      },
+      {
+        "id": "shared-root-release-packaging",
+        "status": "not-implemented"
+      },
+      {
+        "id": "real-provider-receipt-and-rollback",
+        "status": "not-run"
+      },
+      {
+        "id": "windows-browser-and-acl",
+        "status": "not-run"
+      }
+    ],
+    "production_authorized": false
+  }
+}

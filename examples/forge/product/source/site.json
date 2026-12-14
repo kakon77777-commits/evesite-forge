@@ -1,0 +1,46 @@
+{
+  "schema_version": "evesite-forge/static-site/v1",
+  "site_id": "sample-product",
+  "language": "en",
+  "summary": "Synthetic product website for an offline generator test.",
+  "pages": [
+    {
+      "id": "index",
+      "title": "Sample Product",
+      "summary": "A static product presentation, not a running application.",
+      "blocks": [
+        {
+          "kind": "text",
+          "title": "Overview",
+          "body": "A small demonstration of structured static site generation."
+        },
+        {
+          "kind": "features",
+          "title": "Capabilities",
+          "items": [
+            {
+              "title": "Portable",
+              "body": "Generated HTML and CSS can be inspected locally."
+            },
+            {
+              "title": "Structured",
+              "body": "Pages and source files are explicitly declared."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guide",
+      "title": "User guide",
+      "summary": "Documentation example.",
+      "blocks": [
+        {
+          "kind": "document",
+          "title": "Guide source",
+          "path": "docs/guide.md"
+        }
+      ]
+    }
+  ]
+}
