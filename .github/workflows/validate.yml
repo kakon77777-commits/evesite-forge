@@ -48,3 +48,5 @@ jobs:
         run: python tests/test_resource_inventory.py
       - name: K12 capability broker and executor gate
         run: python tests/test_governance.py
+      - name: K13 private operator console
+        run: python tests/test_operator_console.py
