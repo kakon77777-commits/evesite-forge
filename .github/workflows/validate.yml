@@ -42,3 +42,5 @@ jobs:
         run: python tests/test_release_planner.py
       - name: K09 release history and rollback rehearsal
         run: python tests/test_release_ledger.py
+      - name: K10 scoped health observations
+        run: python tests/test_health_monitor.py
