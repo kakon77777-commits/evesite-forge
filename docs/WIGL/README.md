@@ -71,3 +71,7 @@ See [WIGL-06 crawler evidence, deduplication and revisit cohorts](WIGL-06.md) fo
 ## WIGL-07
 
 See [WIGL-07 multi-format content publication evidence](WIGL-07.md) for the restricted literal HTML/Markdown/JSON projection profile, provenance, freshness, privacy and byte-conformance checks.
+
+## WIGL-08
+
+See [WIGL-08 API/MCP admission and metering](WIGL-08.md) for shadow authorization evidence, disjoint request dedup, resource reservations, independent usage and synthetic cost scenarios; no payment or execution.
