@@ -67,3 +67,7 @@ See [WIGL-05 search indexing and migration](WIGL-05.md) for exact URL inventory,
 ## WIGL-06
 
 See [WIGL-06 crawler evidence, deduplication and revisit cohorts](WIGL-06.md) for offline network matching, aggregate privacy boundaries, and exposure-normalized locale analysis.
+
+## WIGL-07
+
+See [WIGL-07 multi-format content publication evidence](WIGL-07.md) for the restricted literal HTML/Markdown/JSON projection profile, provenance, freshness, privacy and byte-conformance checks.

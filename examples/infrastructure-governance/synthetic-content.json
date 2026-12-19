@@ -1,0 +1,204 @@
+{
+  "as_of": "2026-12-20T00:00:00Z",
+  "max_age_seconds": 43200,
+  "documents": [
+    {
+      "source": {
+        "schema_version": "evesite-forge/wigl-content-source/v1",
+        "site_id": "research-a",
+        "content_id": "article-a",
+        "locale": "en",
+        "revision_ref": "synthetic-revision",
+        "source_ref": "synthetic-source",
+        "updated_at": "2026-12-19T00:00:00Z",
+        "visibility": "public",
+        "title": "Synthetic example <script>",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Synthetic article body & literal $x^2$."
+          },
+          {
+            "kind": "heading",
+            "text": "Example"
+          },
+          {
+            "kind": "code",
+            "language": "text",
+            "text": "  exact source\n"
+          }
+        ]
+      },
+      "representations": {
+        "html": {
+          "receipt_ref": "article-a-html",
+          "source_ref": "synthetic-capture",
+          "captured_at": "2026-12-19T23:00:00Z",
+          "complete": true,
+          "visibility": "public",
+          "media_type": "text/html; charset=utf-8",
+          "revision_ref": "synthetic-revision",
+          "source_sha256": "881a16e554fb742cc2badd17b0616e19536183e5c2041ac92f6c8fea274acf6f",
+          "sha256": "0fb70236ec89b62f629e3c8a478cd8ec2b8e42f4e967449d3b29992a3b549cb2",
+          "body": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta name=\"wigl-source-sha256\" content=\"881a16e554fb742cc2badd17b0616e19536183e5c2041ac92f6c8fea274acf6f\">\n<title>Synthetic example &lt;script&gt;</title></head><body><article>\n<h1>Synthetic example &lt;script&gt;</h1>\n<p>Synthetic article body &amp; literal $x^2$.</p>\n<h2>Example</h2>\n<pre><code class=\"language-text\">  exact source\n</code></pre>\n</article></body></html>\n"
+        },
+        "markdown": {
+          "receipt_ref": "article-a-markdown",
+          "source_ref": "synthetic-capture",
+          "captured_at": "2026-12-19T23:00:00Z",
+          "complete": true,
+          "visibility": "public",
+          "media_type": "text/markdown; charset=utf-8",
+          "revision_ref": "synthetic-revision",
+          "source_sha256": "881a16e554fb742cc2badd17b0616e19536183e5c2041ac92f6c8fea274acf6f",
+          "sha256": "6a5b2906e096f690607ae3b0f06541d518e1ab1a771d35061cb25fc7ce3b3d7c",
+          "body": "<!-- wigl-source-sha256: 881a16e554fb742cc2badd17b0616e19536183e5c2041ac92f6c8fea274acf6f -->\n\n# Synthetic example \\<script\\>\n\nSynthetic article body \\& literal \\$x\\^2\\$\\.\n\n## Example\n\n```text\n  exact source\n```\n"
+        },
+        "json": {
+          "receipt_ref": "article-a-json",
+          "source_ref": "synthetic-capture",
+          "captured_at": "2026-12-19T23:00:00Z",
+          "complete": true,
+          "visibility": "public",
+          "media_type": "application/json",
+          "revision_ref": "synthetic-revision",
+          "source_sha256": "881a16e554fb742cc2badd17b0616e19536183e5c2041ac92f6c8fea274acf6f",
+          "sha256": "53b2d491f12bb5f9eceb64cc2abbc28dbc66b5843fc8d7fe4e2775ec1e0dadaa",
+          "body": "{\"document\":{\"blocks\":[{\"kind\":\"paragraph\",\"text\":\"Synthetic article body & literal $x^2$.\"},{\"kind\":\"heading\",\"text\":\"Example\"},{\"kind\":\"code\",\"language\":\"text\",\"text\":\"  exact source\\n\"}],\"content_id\":\"article-a\",\"locale\":\"en\",\"revision_ref\":\"synthetic-revision\",\"schema_version\":\"evesite-forge/wigl-content-source/v1\",\"site_id\":\"research-a\",\"source_ref\":\"synthetic-source\",\"title\":\"Synthetic example <script>\",\"updated_at\":\"2026-12-19T00:00:00Z\",\"visibility\":\"public\"},\"profile\":\"wigl-literal-publication/v1\",\"source_sha256\":\"881a16e554fb742cc2badd17b0616e19536183e5c2041ac92f6c8fea274acf6f\"}\n"
+        }
+      }
+    },
+    {
+      "source": {
+        "schema_version": "evesite-forge/wigl-content-source/v1",
+        "site_id": "research-a",
+        "content_id": "article-b",
+        "locale": "en",
+        "revision_ref": "synthetic-revision",
+        "source_ref": "synthetic-source",
+        "updated_at": "2026-12-19T00:00:00Z",
+        "visibility": "public",
+        "title": "Synthetic example <script>",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Synthetic article body & literal $x^2$."
+          },
+          {
+            "kind": "heading",
+            "text": "Example"
+          },
+          {
+            "kind": "code",
+            "language": "text",
+            "text": "  exact source\n"
+          }
+        ]
+      },
+      "representations": {
+        "html": {
+          "receipt_ref": "article-b-html",
+          "source_ref": "synthetic-capture",
+          "captured_at": "2026-12-19T23:00:00Z",
+          "complete": true,
+          "visibility": "public",
+          "media_type": "text/html; charset=utf-8",
+          "revision_ref": "synthetic-revision",
+          "source_sha256": "48a7f37e7eb8898f6e85d50cd110ada540f210347c459dea8e63f4a34969506e",
+          "sha256": "b62ccc935978f8a9d17a99565a82ccd9b885be96c220376ec56dd4259c3180d9",
+          "body": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta name=\"wigl-source-sha256\" content=\"48a7f37e7eb8898f6e85d50cd110ada540f210347c459dea8e63f4a34969506e\">\n<title>Synthetic example &lt;script&gt;</title></head><body><article>\n<h1>Synthetic example &lt;script&gt;</h1>\n<p>Synthetic article body &amp; literal $x^2$.</p>\n<h2>Example</h2>\n<pre><code class=\"language-text\">  exact source\n</code></pre>\n</article></body></html>\n"
+        },
+        "markdown": {
+          "receipt_ref": "article-b-markdown",
+          "source_ref": "synthetic-capture",
+          "captured_at": "2026-12-19T23:00:00Z",
+          "complete": true,
+          "visibility": "public",
+          "media_type": "text/markdown; charset=utf-8",
+          "revision_ref": "synthetic-revision",
+          "source_sha256": "48a7f37e7eb8898f6e85d50cd110ada540f210347c459dea8e63f4a34969506e",
+          "sha256": "4fa839e795782e24e9eaa8c5463151dc6ff41843fd1fdf567fd3d2591de696e0",
+          "body": "<!-- wigl-source-sha256: 48a7f37e7eb8898f6e85d50cd110ada540f210347c459dea8e63f4a34969506e -->\n\n# Synthetic example \\<script\\>\n\nSynthetic article body \\& literal \\$x\\^2\\$\\.\n\n## Example\n\n```text\n  exact source\n```\nModified content.\n"
+        },
+        "json": {
+          "receipt_ref": "article-b-json",
+          "source_ref": "synthetic-capture",
+          "captured_at": "2026-12-19T23:00:00Z",
+          "complete": true,
+          "visibility": "public",
+          "media_type": "application/json",
+          "revision_ref": "synthetic-revision",
+          "source_sha256": "48a7f37e7eb8898f6e85d50cd110ada540f210347c459dea8e63f4a34969506e",
+          "sha256": "6dc2aaa478b604c23dc69cc0220b9fa8012aaa91d2eaefc4730fda423c6abcb5",
+          "body": "{\"document\":{\"blocks\":[{\"kind\":\"paragraph\",\"text\":\"Synthetic article body & literal $x^2$.\"},{\"kind\":\"heading\",\"text\":\"Example\"},{\"kind\":\"code\",\"language\":\"text\",\"text\":\"  exact source\\n\"}],\"content_id\":\"article-b\",\"locale\":\"en\",\"revision_ref\":\"synthetic-revision\",\"schema_version\":\"evesite-forge/wigl-content-source/v1\",\"site_id\":\"research-a\",\"source_ref\":\"synthetic-source\",\"title\":\"Synthetic example <script>\",\"updated_at\":\"2026-12-19T00:00:00Z\",\"visibility\":\"public\"},\"profile\":\"wigl-literal-publication/v1\",\"source_sha256\":\"48a7f37e7eb8898f6e85d50cd110ada540f210347c459dea8e63f4a34969506e\"}\n"
+        }
+      }
+    },
+    {
+      "source": {
+        "schema_version": "evesite-forge/wigl-content-source/v1",
+        "site_id": "research-a",
+        "content_id": "article-c",
+        "locale": "en",
+        "revision_ref": "synthetic-revision",
+        "source_ref": "synthetic-source",
+        "updated_at": "2026-12-19T00:00:00Z",
+        "visibility": "public",
+        "title": "Synthetic example <script>",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Synthetic article body & literal $x^2$."
+          },
+          {
+            "kind": "heading",
+            "text": "Example"
+          },
+          {
+            "kind": "code",
+            "language": "text",
+            "text": "  exact source\n"
+          }
+        ]
+      },
+      "representations": {
+        "html": {
+          "receipt_ref": "article-c-html",
+          "source_ref": "synthetic-capture",
+          "captured_at": "2026-12-19T23:00:00Z",
+          "complete": true,
+          "visibility": "public",
+          "media_type": "text/html; charset=utf-8",
+          "revision_ref": "synthetic-revision",
+          "source_sha256": "32d6e14448236487bbda56c06a2851d2acecda2a86d8639f439a27958b3d884a",
+          "sha256": "1ffc0db738d4e2040b8a0db47cfd411e3abfbc71b84e8ff807e1ad6f8c88cd1b",
+          "body": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta name=\"wigl-source-sha256\" content=\"32d6e14448236487bbda56c06a2851d2acecda2a86d8639f439a27958b3d884a\">\n<title>Synthetic example &lt;script&gt;</title></head><body><article>\n<h1>Synthetic example &lt;script&gt;</h1>\n<p>Synthetic article body &amp; literal $x^2$.</p>\n<h2>Example</h2>\n<pre><code class=\"language-text\">  exact source\n</code></pre>\n</article></body></html>\n"
+        },
+        "markdown": {
+          "receipt_ref": "article-c-markdown",
+          "source_ref": "synthetic-capture",
+          "captured_at": "2026-12-19T23:00:00Z",
+          "complete": true,
+          "visibility": "public",
+          "media_type": "text/markdown; charset=utf-8",
+          "revision_ref": "synthetic-revision",
+          "source_sha256": "32d6e14448236487bbda56c06a2851d2acecda2a86d8639f439a27958b3d884a",
+          "sha256": "30e687978d465e6af4364a1e2482407fe02b927833d0b9c5101a519b1a791a09",
+          "body": "<!-- wigl-source-sha256: 32d6e14448236487bbda56c06a2851d2acecda2a86d8639f439a27958b3d884a -->\n\n# Synthetic example \\<script\\>\n\nSynthetic article body \\& literal \\$x\\^2\\$\\.\n\n## Example\n\n```text\n  exact source\n```\n"
+        },
+        "json": {
+          "receipt_ref": "article-c-json",
+          "source_ref": "synthetic-capture",
+          "captured_at": "2026-12-19T00:00:00Z",
+          "complete": true,
+          "visibility": "public",
+          "media_type": "application/json",
+          "revision_ref": "synthetic-revision",
+          "source_sha256": "32d6e14448236487bbda56c06a2851d2acecda2a86d8639f439a27958b3d884a",
+          "sha256": "e25c03cd5362b752fea808d7841084f89a6a81d22105e2606ad9d87ccb5660af",
+          "body": "{\"document\":{\"blocks\":[{\"kind\":\"paragraph\",\"text\":\"Synthetic article body & literal $x^2$.\"},{\"kind\":\"heading\",\"text\":\"Example\"},{\"kind\":\"code\",\"language\":\"text\",\"text\":\"  exact source\\n\"}],\"content_id\":\"article-c\",\"locale\":\"en\",\"revision_ref\":\"synthetic-revision\",\"schema_version\":\"evesite-forge/wigl-content-source/v1\",\"site_id\":\"research-a\",\"source_ref\":\"synthetic-source\",\"title\":\"Synthetic example <script>\",\"updated_at\":\"2026-12-19T00:00:00Z\",\"visibility\":\"public\"},\"profile\":\"wigl-literal-publication/v1\",\"source_sha256\":\"32d6e14448236487bbda56c06a2851d2acecda2a86d8639f439a27958b3d884a\"}\n"
+        }
+      }
+    }
+  ]
+}
