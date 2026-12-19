@@ -1,0 +1,13 @@
+{
+  "schema_version": "evesite-forge/wigl-observation/v1",
+  "site_id": "synthetic-site-a",
+  "source": "synthetic-fixture",
+  "window_start": "2026-12-01T00:00:00Z",
+  "window_end": "2026-12-08T00:00:00Z",
+  "metric": "worker_invocations",
+  "unit": "count",
+  "value": 1200,
+  "state": "observed",
+  "sample_count": 1200,
+  "evidence_ref": "synthetic-evidence/001"
+}
