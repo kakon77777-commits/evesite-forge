@@ -63,3 +63,7 @@ See [WIGL-04 performance cohorts and regression governance](WIGL-04.md) for exac
 ## WIGL-05
 
 See [WIGL-05 search indexing and migration](WIGL-05.md) for exact URL inventory, independent sitemap/fetch/inspection receipts, canonical and redirect graph checks and candidate-only migration decisions.
+
+## WIGL-06
+
+See [WIGL-06 crawler evidence, deduplication and revisit cohorts](WIGL-06.md) for offline network matching, aggregate privacy boundaries, and exposure-normalized locale analysis.
