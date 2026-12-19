@@ -47,3 +47,7 @@ Both commands operate only on a synthetic fixture. No external work is done. Pro
 ## WIGL-01
 
 See [WIGL-01 baseline and state matrix](WIGL-01.md) for the offline K02 integration and verification contract.
+
+## WIGL-02
+
+See [WIGL-02 account metering, quota and cost governance](WIGL-02.md) for the offline provider-meter and tariff contract, conditional forecast, budget states and K11 boundary.
