@@ -39,7 +39,11 @@ Use OCME only after scope and real telemetry are explicitly provided privately: 
 
 ## WIGL-00 verify
 ```sh
-python tests/test_wigl_contract.py
+python -m unittest discover -s tests -p 'test_wigl*.py'
 python -m core.infrastructure_governance.contract examples/infrastructure-governance/synthetic-observation.json
 ```
 Both commands operate only on a synthetic fixture. No external work is done. Production stays HOLD.
+
+## WIGL-01
+
+See [WIGL-01 baseline and state matrix](WIGL-01.md) for the offline K02 integration and verification contract.

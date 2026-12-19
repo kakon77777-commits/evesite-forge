@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import re
 import sys
 from datetime import datetime, timezone
 
@@ -28,7 +29,7 @@ def _require(condition, message):
         raise EvidenceError(message)
 
 def _utc(value):
-    _require(isinstance(value, str), "timestamp must be a string")
+    _require(isinstance(value, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", value, re.ASCII), "canonical UTC timestamp required")
     try:
         dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError as exc:
@@ -48,7 +49,7 @@ def validate(value):
         _require(isinstance(s, str) and 1 <= len(s) <= 128 and
                  all(ch.isascii() and (ch.isalnum() or ch in "-_./:") for ch in s),
                  f"invalid {key}")
-    _require(value["metric"] in METRICS, "unknown metric")
+    _require(isinstance(value["metric"], str) and value["metric"] in METRICS, "unknown metric")
     _require(value["unit"] == METRICS[value["metric"]], "metric unit mismatch")
     _require(_utc(value["window_start"]) < _utc(value["window_end"]), "invalid window")
     _require(value["state"] in ("observed", "unknown"), "unknown evidence state")
@@ -70,7 +71,7 @@ def load_bytes(raw):
     try:
         data = json.loads(raw.decode("utf-8"), parse_constant=lambda _: (_ for _ in ()).throw(EvidenceError("invalid nonfinite value")),
                           object_pairs_hook=_unique_pairs)
-    except (UnicodeError, json.JSONDecodeError) as exc:
+    except (UnicodeError, ValueError, RecursionError) as exc:
         raise EvidenceError("invalid UTF-8 JSON") from exc
     return validate(data)
 
@@ -89,7 +90,8 @@ def main(argv=None):
     try:
         # Operator-supplied local synthetic file only. Never fetch URLs.
         p = pathlib.Path(args[0])
-        obs = load_bytes(p.read_bytes())
+        with p.open("rb") as stream:
+            obs = load_bytes(stream.read(MAX_BYTES + 1))
         print(json.dumps({"status": "valid", "metric": obs["metric"], "site_id": obs["site_id"],
                           "external_execution_authorized": False}, sort_keys=True))
         return 0
@@ -99,3 +101,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
