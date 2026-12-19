@@ -75,3 +75,7 @@ See [WIGL-07 multi-format content publication evidence](WIGL-07.md) for the rest
 ## WIGL-08
 
 See [WIGL-08 API/MCP admission and metering](WIGL-08.md) for shadow authorization evidence, disjoint request dedup, resource reservations, independent usage and synthetic cost scenarios; no payment or execution.
+
+## WIGL-09
+
+See [WIGL-09 cross-site rule learning and rollback governance](WIGL-09.md) for exact candidate bindings, paired synthetic evidence, ordered receipt replay, scoped offline review/approval and rollback evidence; no live execution.
