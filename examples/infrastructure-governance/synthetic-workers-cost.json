@@ -1,0 +1,48 @@
+{
+  "account_ref": "account-a",
+  "site_ids": [
+    "research-a",
+    "research-b"
+  ],
+  "cycle_start": "2027-01-01",
+  "cycle_end": "2027-02-01",
+  "as_of": "2027-01-03",
+  "tariff": {
+    "version": "wigl-workers-tariff/v1",
+    "tariff_id": "synthetic-standard",
+    "plan": "paid",
+    "currency": "USD",
+    "source_ref": "synthetic-rate",
+    "valid_from": "2027-01-01",
+    "valid_until": "2027-02-01",
+    "base_usd_minor": 500,
+    "included_requests": 10000000,
+    "included_cpu_ms": 30000000,
+    "request_nano_usd": 300,
+    "cpu_ms_nano_usd": 20,
+    "daily_request_limit": null
+  },
+  "budget_usd_minor": 800,
+  "days": [
+    {
+      "day": "2027-01-01",
+      "meter_ref": "provider-meter",
+      "complete_account_day": true,
+      "metered_requests": 500000,
+      "cpu_ms": 3500000,
+      "http_requests": 900000,
+      "worker_invocations": 400000,
+      "cache_hits": 500000
+    },
+    {
+      "day": "2027-01-02",
+      "meter_ref": "provider-meter",
+      "complete_account_day": true,
+      "metered_requests": 500000,
+      "cpu_ms": 3500000,
+      "http_requests": 900000,
+      "worker_invocations": 400000,
+      "cache_hits": 500000
+    }
+  ]
+}

@@ -66,3 +66,8 @@ jobs:
         run: python tests/test_final_acceptance.py
       - name: K19 synthetic acceptance evidence
         run: python -m core.acceptance.synthetic
+
+      - name: WIGL offline observation and baseline regression
+        run: python -m unittest discover -s tests -p 'test_wigl*.py'
+      - name: WIGL synthetic observation CLI
+        run: python -m core.infrastructure_governance.contract examples/infrastructure-governance/synthetic-observation.json

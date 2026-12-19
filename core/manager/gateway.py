@@ -17,6 +17,7 @@ import threading
 from core.discovery.engine import digest
 from core.governance import broker as b, executor as e
 from core.manager import contract as c
+from core.infrastructure_governance import manager as wigl
 from core.registry.model import identity
 
 EXPECTED_ERRORS = (OSError, ValueError, KeyError, TypeError, RecursionError, sqlite3.Error)
@@ -87,6 +88,10 @@ class ManagerGateway:
     def bind_site(self, handle, store, site_id, revision, *, grant_id):
         req, _ = e.registry_input(store, site_id, revision,
                                  target_id=self._executor.registry_target_id)
+        return self._add(handle, req, grant_id, (store, site_id, revision))
+
+    def bind_wigl(self, handle, store, site_id, revision, *, grant_id):
+        req, _ = wigl.report_input(store, site_id, revision, target_id=self._executor.wigl_target_id)
         return self._add(handle, req, grant_id, (store, site_id, revision))
 
     def bind_preview(self, handle, store, site_id, generation, *, grant_id):
@@ -166,6 +171,8 @@ class ManagerGateway:
         if op == "registry.site.read":
             value = self._executor.read_site(*w.args, **opts)
             result = _site_view(value)
+        elif op == "wigl.synthetic.read":
+            result = self._executor.read_wigl(*w.args, **opts)
         elif op == "preview.version.read":
             value = self._executor.read_preview(*w.args, **opts)
             result = {"generation": value["generation"], "build_id": value["build_id"],

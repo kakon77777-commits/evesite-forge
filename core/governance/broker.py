@@ -37,6 +37,7 @@ OPERATIONS = {
     "registry.site.read": "L0",
     "preview.version.read": "L0",
     "preview.inspect": "L2",
+    "wigl.synthetic.read": "L0",
 }
 
 

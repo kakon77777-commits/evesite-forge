@@ -74,7 +74,7 @@ class ManagerTools(unittest.TestCase):
     def test_catalog_closed_tools_and_no_credentials(self):
         gid = self.bind_site()
         result = self.call("tools.list", {})["result"]
-        self.assertEqual(len(result["tools"]), 5)
+        self.assertEqual(len(result["tools"]), 6)
         self.assertEqual(result["handles"], [{"handle":"site-a","site_id":"research-a",
                                               "tool":"registry.site.read","grant_state":"not-evaluated"}])
         raw = json.dumps(result)

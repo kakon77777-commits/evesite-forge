@@ -16,8 +16,9 @@ EXECUTION = {
     "registry.site.read": "L0",
     "preview.version.read": "L0",
     "preview.inspect": "L2",
+    "wigl.synthetic.read": "L0",
 }
-INTENTS = ("read-site", "read-preview", "inspect-preview", "observe-health",
+INTENTS = ("read-site", "read-preview", "inspect-preview", "read-wigl", "observe-health",
            "review-resources", "review-release", "review-rollback")
 REASONS = ("routine-review", "stale-evidence", "reported-anomaly",
            "requested-update", "version-check", "operator-followup")

@@ -1,0 +1,267 @@
+{
+  "capture": {
+    "source_ref": "synthetic-access-stream",
+    "meter_ref": "synthetic-meter",
+    "window_start": "2026-12-19T00:00:00Z",
+    "window_end": "2026-12-19T01:00:00Z",
+    "as_of": "2026-12-20T00:00:00Z",
+    "complete": true
+  },
+  "services": [
+    {
+      "service_id": "synthetic-mcp",
+      "site_id": "research-a",
+      "transport": "mcp",
+      "operation_ref": "read-article",
+      "audience_ref": "synthetic-resource",
+      "read_only": true,
+      "rollback_verified": true,
+      "abuse_controls_verified": true,
+      "controls_ref": "synthetic-controls",
+      "max_request_bytes": 1000,
+      "max_cpu_ms_per_call": 100,
+      "max_egress_bytes_per_call": 1000,
+      "max_calls": 2,
+      "max_calls_per_minute": 2,
+      "max_cpu_ms": 100,
+      "max_egress_bytes": 1000
+    }
+  ],
+  "principals": [
+    {
+      "principal_id": "synthetic-principal",
+      "allowed_services": [
+        "synthetic-mcp"
+      ],
+      "max_calls": 2,
+      "max_calls_per_minute": 2,
+      "max_cpu_ms": 100,
+      "max_egress_bytes": 1000
+    }
+  ],
+  "rates": {
+    "price_ref": "synthetic-linear-rates",
+    "currency": "USD",
+    "metered_requests": 300,
+    "cpu_ms": 20,
+    "egress_bytes": 1
+  },
+  "events": [
+    {
+      "request": {
+        "request_ref": "req-1",
+        "principal_id": "synthetic-principal",
+        "site_id": "research-a",
+        "service_id": "synthetic-mcp",
+        "operation_ref": "read-article",
+        "arguments_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "observed_at": "2026-12-19T00:00:01Z",
+        "sequence": 1,
+        "request_bytes": 100,
+        "reserve_cpu_ms": 50,
+        "reserve_egress_bytes": 100
+      },
+      "authorization": {
+        "receipt_ref": "auth-receipt-1",
+        "grant_ref": "synthetic-grant",
+        "principal_id": "synthetic-principal",
+        "audience_ref": "synthetic-resource",
+        "request_sha256": "7052376b20f01e47ef2d97a555b22e5112241b94b50d88dc0bc22e4ea7b6069c",
+        "valid_from": "2026-12-19T00:00:00Z",
+        "expires_at": "2026-12-19T01:00:00Z",
+        "host_verified": true,
+        "revoked": false
+      },
+      "usage": {
+        "receipt_ref": "meter-receipt-1",
+        "meter_ref": "synthetic-meter",
+        "request_sha256": "7052376b20f01e47ef2d97a555b22e5112241b94b50d88dc0bc22e4ea7b6069c",
+        "complete": true,
+        "handler_executed": true,
+        "metered_requests": 1,
+        "cpu_ms": 40,
+        "egress_bytes": 25
+      }
+    },
+    {
+      "request": {
+        "request_ref": "req-2",
+        "principal_id": "synthetic-principal",
+        "site_id": "research-a",
+        "service_id": "synthetic-mcp",
+        "operation_ref": "read-article",
+        "arguments_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "observed_at": "2026-12-19T00:00:02Z",
+        "sequence": 2,
+        "request_bytes": 100,
+        "reserve_cpu_ms": 50,
+        "reserve_egress_bytes": 100
+      },
+      "authorization": {
+        "receipt_ref": "auth-receipt-2",
+        "grant_ref": "synthetic-grant",
+        "principal_id": "synthetic-principal",
+        "audience_ref": "synthetic-resource",
+        "request_sha256": "9a859f430af3bcd88c4643f4747ee12b02a225708ad850a514f44d2eab31f9c1",
+        "valid_from": "2026-12-19T00:00:00Z",
+        "expires_at": "2026-12-19T01:00:00Z",
+        "host_verified": true,
+        "revoked": false
+      },
+      "usage": {
+        "receipt_ref": "meter-receipt-2",
+        "meter_ref": "synthetic-meter",
+        "request_sha256": "9a859f430af3bcd88c4643f4747ee12b02a225708ad850a514f44d2eab31f9c1",
+        "complete": true,
+        "handler_executed": true,
+        "metered_requests": 1,
+        "cpu_ms": 40,
+        "egress_bytes": 25
+      }
+    },
+    {
+      "request": {
+        "request_ref": "req-3",
+        "principal_id": "synthetic-principal",
+        "site_id": "research-a",
+        "service_id": "synthetic-mcp",
+        "operation_ref": "read-article",
+        "arguments_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "observed_at": "2026-12-19T00:00:03Z",
+        "sequence": 3,
+        "request_bytes": 100,
+        "reserve_cpu_ms": 50,
+        "reserve_egress_bytes": 100
+      },
+      "authorization": {
+        "receipt_ref": "auth-receipt-3",
+        "grant_ref": "synthetic-grant",
+        "principal_id": "synthetic-principal",
+        "audience_ref": "synthetic-resource",
+        "request_sha256": "989ec9caf6fbd314eb8845f305ef6db1d71bc6b0b24e175870e7d02d803ac284",
+        "valid_from": "2026-12-19T00:00:00Z",
+        "expires_at": "2026-12-19T01:00:00Z",
+        "host_verified": true,
+        "revoked": false
+      },
+      "usage": {
+        "receipt_ref": "meter-receipt-3",
+        "meter_ref": "synthetic-meter",
+        "request_sha256": "989ec9caf6fbd314eb8845f305ef6db1d71bc6b0b24e175870e7d02d803ac284",
+        "complete": true,
+        "handler_executed": false,
+        "metered_requests": 1,
+        "cpu_ms": 5,
+        "egress_bytes": 0
+      }
+    },
+    {
+      "request": {
+        "request_ref": "req-4",
+        "principal_id": "synthetic-principal",
+        "site_id": "research-a",
+        "service_id": "synthetic-mcp",
+        "operation_ref": "read-article",
+        "arguments_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "observed_at": "2026-12-19T00:00:04Z",
+        "sequence": 4,
+        "request_bytes": 100,
+        "reserve_cpu_ms": 50,
+        "reserve_egress_bytes": 100
+      },
+      "authorization": {
+        "receipt_ref": "auth-receipt-4",
+        "grant_ref": "synthetic-grant",
+        "principal_id": "synthetic-principal",
+        "audience_ref": "wrong-audience",
+        "request_sha256": "c86e8c8697713e644e25d5ac8cbdd1508b03e69e0d835b9f13692573adff8150",
+        "valid_from": "2026-12-19T00:00:00Z",
+        "expires_at": "2026-12-19T01:00:00Z",
+        "host_verified": true,
+        "revoked": false
+      },
+      "usage": {
+        "receipt_ref": "meter-receipt-4",
+        "meter_ref": "synthetic-meter",
+        "request_sha256": "c86e8c8697713e644e25d5ac8cbdd1508b03e69e0d835b9f13692573adff8150",
+        "complete": true,
+        "handler_executed": false,
+        "metered_requests": 1,
+        "cpu_ms": 5,
+        "egress_bytes": 0
+      }
+    },
+    {
+      "request": {
+        "request_ref": "req-5",
+        "principal_id": "synthetic-principal",
+        "site_id": "research-a",
+        "service_id": "synthetic-mcp",
+        "operation_ref": "read-article",
+        "arguments_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "observed_at": "2026-12-19T00:01:01Z",
+        "sequence": 5,
+        "request_bytes": 100,
+        "reserve_cpu_ms": 50,
+        "reserve_egress_bytes": 100
+      },
+      "authorization": {
+        "receipt_ref": "auth-receipt-5",
+        "grant_ref": "synthetic-grant",
+        "principal_id": "synthetic-principal",
+        "audience_ref": "synthetic-resource",
+        "request_sha256": "d967c928acfb9c623b2b011c6dc9bad838e9de15ec6970c42e6e8c437c49eb57",
+        "valid_from": "2026-12-19T00:00:00Z",
+        "expires_at": "2026-12-19T01:00:00Z",
+        "host_verified": true,
+        "revoked": false
+      },
+      "usage": {
+        "receipt_ref": "meter-receipt-5",
+        "meter_ref": "synthetic-meter",
+        "request_sha256": "d967c928acfb9c623b2b011c6dc9bad838e9de15ec6970c42e6e8c437c49eb57",
+        "complete": true,
+        "handler_executed": false,
+        "metered_requests": 1,
+        "cpu_ms": 10,
+        "egress_bytes": 0
+      }
+    },
+    {
+      "request": {
+        "request_ref": "req-1",
+        "principal_id": "synthetic-principal",
+        "site_id": "research-a",
+        "service_id": "synthetic-mcp",
+        "operation_ref": "read-article",
+        "arguments_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "observed_at": "2026-12-19T00:00:01Z",
+        "sequence": 1,
+        "request_bytes": 100,
+        "reserve_cpu_ms": 50,
+        "reserve_egress_bytes": 100
+      },
+      "authorization": {
+        "receipt_ref": "auth-receipt-1",
+        "grant_ref": "synthetic-grant",
+        "principal_id": "synthetic-principal",
+        "audience_ref": "synthetic-resource",
+        "request_sha256": "7052376b20f01e47ef2d97a555b22e5112241b94b50d88dc0bc22e4ea7b6069c",
+        "valid_from": "2026-12-19T00:00:00Z",
+        "expires_at": "2026-12-19T01:00:00Z",
+        "host_verified": true,
+        "revoked": false
+      },
+      "usage": {
+        "receipt_ref": "meter-receipt-1",
+        "meter_ref": "synthetic-meter",
+        "request_sha256": "7052376b20f01e47ef2d97a555b22e5112241b94b50d88dc0bc22e4ea7b6069c",
+        "complete": true,
+        "handler_executed": true,
+        "metered_requests": 1,
+        "cpu_ms": 40,
+        "egress_bytes": 25
+      }
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "capture": {
+    "source_ref": "synthetic-edge-receipts",
+    "window_start": "2026-12-19T00:00:00Z",
+    "window_end": "2026-12-20T00:00:00Z",
+    "as_of": "2026-12-20T00:00:00Z",
+    "complete": true
+  },
+  "rules": [
+    {
+      "product_id": "synthetic-search",
+      "category": "search",
+      "source_ref": "synthetic-ip-list",
+      "valid_from": "2026-12-18T00:00:00Z",
+      "valid_until": "2026-12-21T00:00:00Z",
+      "authoritative": true,
+      "cidrs": [
+        "192.0.2.0/24"
+      ]
+    },
+    {
+      "product_id": "synthetic-training",
+      "category": "training",
+      "source_ref": "synthetic-ip-list",
+      "valid_from": "2026-12-18T00:00:00Z",
+      "valid_until": "2026-12-21T00:00:00Z",
+      "authoritative": true,
+      "cidrs": [
+        "198.51.100.0/24"
+      ]
+    }
+  ],
+  "inventory": [
+    {
+      "site_id": "research-a",
+      "locale": "en",
+      "complete": true,
+      "content_ids": [
+        "article-a",
+        "article-b"
+      ]
+    },
+    {
+      "site_id": "research-a",
+      "locale": "zh-TW",
+      "complete": true,
+      "content_ids": [
+        "article-a"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "site_id": "research-a",
+      "locale": "en",
+      "content_id": "article-a",
+      "request_ref": "request-1",
+      "observed_at": "2026-12-19T00:00:01Z",
+      "bot_claim": "synthetic-search",
+      "source_ip": "192.0.2.10",
+      "source_ip_trusted": true,
+      "method": "GET",
+      "status": 200,
+      "representation_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "site_id": "research-a",
+      "locale": "en",
+      "content_id": "article-a",
+      "request_ref": "request-2",
+      "observed_at": "2026-12-19T00:00:02Z",
+      "bot_claim": "synthetic-search",
+      "source_ip": "192.0.2.10",
+      "source_ip_trusted": true,
+      "method": "GET",
+      "status": 200,
+      "representation_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "site_id": "research-a",
+      "locale": "en",
+      "content_id": "article-a",
+      "request_ref": "request-3",
+      "observed_at": "2026-12-19T00:00:03Z",
+      "bot_claim": "synthetic-search",
+      "source_ip": "192.0.2.10",
+      "source_ip_trusted": true,
+      "method": "GET",
+      "status": 200,
+      "representation_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "site_id": "research-a",
+      "locale": "en",
+      "content_id": "article-a",
+      "request_ref": "request-4",
+      "observed_at": "2026-12-19T00:00:04Z",
+      "bot_claim": "synthetic-search",
+      "source_ip": "192.0.2.10",
+      "source_ip_trusted": true,
+      "method": "GET",
+      "status": 200,
+      "representation_sha256": null
+    },
+    {
+      "site_id": "research-a",
+      "locale": "zh-TW",
+      "content_id": "article-a",
+      "request_ref": "request-5",
+      "observed_at": "2026-12-19T00:00:05Z",
+      "bot_claim": "synthetic-search",
+      "source_ip": "192.0.2.10",
+      "source_ip_trusted": true,
+      "method": "GET",
+      "status": 200,
+      "representation_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "site_id": "research-a",
+      "locale": "en",
+      "content_id": "article-a",
+      "request_ref": "request-6",
+      "observed_at": "2026-12-19T00:00:06Z",
+      "bot_claim": "synthetic-search",
+      "source_ip": "203.0.113.10",
+      "source_ip_trusted": true,
+      "method": "GET",
+      "status": 200,
+      "representation_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "site_id": "research-a",
+      "locale": "en",
+      "content_id": "article-a",
+      "request_ref": "request-7",
+      "observed_at": "2026-12-19T00:00:07Z",
+      "bot_claim": "synthetic-search",
+      "source_ip": "192.0.2.10",
+      "source_ip_trusted": false,
+      "method": "GET",
+      "status": 200,
+      "representation_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "site_id": "research-a",
+      "locale": "en",
+      "content_id": "article-a",
+      "request_ref": "request-8",
+      "observed_at": "2026-12-19T00:00:08Z",
+      "bot_claim": null,
+      "source_ip": "192.0.2.10",
+      "source_ip_trusted": true,
+      "method": "GET",
+      "status": 200,
+      "representation_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "site_id": "research-a",
+      "locale": "en",
+      "content_id": "article-a",
+      "request_ref": "request-1",
+      "observed_at": "2026-12-19T00:00:01Z",
+      "bot_claim": "synthetic-search",
+      "source_ip": "192.0.2.10",
+      "source_ip_trusted": true,
+      "method": "GET",
+      "status": 200,
+      "representation_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "policy": {
+    "metric": "lcp_p75",
+    "unit": "milliseconds",
+    "min_samples": 100,
+    "min_improvement": 10,
+    "max_error_increase": 0,
+    "max_age_seconds": 86400
+  },
+  "proposal": {
+    "proposal_id": "candidate-1",
+    "source_site": "research-a",
+    "target_site": "research-b",
+    "rule_ref": "cache-rule-a",
+    "cohort_ref": "mobile-route-a",
+    "registry_sha256": "58ae202ab2ca8c957111d1e7fe48cae4e3726c5a00b18c0f55186daf6082752e",
+    "policy_sha256": "55a33f6536a48c1825dab996176f5e0040aab66832ad4f72de84ca84f6620271",
+    "baseline_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "candidate_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "created_at": "2026-12-19T00:00:00Z",
+    "expires_at": "2026-12-20T00:00:00Z"
+  },
+  "receipts": [
+    {
+      "receipt_ref": "receipt-0",
+      "stage": "source",
+      "actor_ref": "actor-0",
+      "site_id": "research-a",
+      "recorded_at": "2026-12-19T00:01:00Z",
+      "mode": "synthetic",
+      "payload": {
+        "sample_count": 100,
+        "baseline_value": 200,
+        "candidate_value": 170,
+        "baseline_errors": 1,
+        "candidate_errors": 1,
+        "cohort_ref": "mobile-route-a",
+        "metric": "lcp_p75",
+        "unit": "milliseconds",
+        "complete": true
+      },
+      "proposal_sha256": "32cd0f41cfaf379f567cb3b4d9a77190970ff2c345d16221a99a42e4d55fe66b",
+      "previous_sha256": "32cd0f41cfaf379f567cb3b4d9a77190970ff2c345d16221a99a42e4d55fe66b"
+    },
+    {
+      "receipt_ref": "receipt-1",
+      "stage": "synthetic",
+      "actor_ref": "actor-1",
+      "site_id": "research-b",
+      "recorded_at": "2026-12-19T00:02:00Z",
+      "mode": "synthetic",
+      "payload": {
+        "sample_count": 100,
+        "baseline_value": 200,
+        "candidate_value": 170,
+        "baseline_errors": 1,
+        "candidate_errors": 1,
+        "cohort_ref": "mobile-route-a",
+        "metric": "lcp_p75",
+        "unit": "milliseconds",
+        "complete": true
+      },
+      "proposal_sha256": "32cd0f41cfaf379f567cb3b4d9a77190970ff2c345d16221a99a42e4d55fe66b",
+      "previous_sha256": "eb3e13143dd255d92a988913a0d90249ad19f9dbebc62243fe187a46d161ab8f"
+    },
+    {
+      "receipt_ref": "receipt-2",
+      "stage": "canary",
+      "actor_ref": "actor-2",
+      "site_id": "research-b",
+      "recorded_at": "2026-12-19T00:03:00Z",
+      "mode": "synthetic",
+      "payload": {
+        "sample_count": 100,
+        "baseline_value": 200,
+        "candidate_value": 170,
+        "baseline_errors": 1,
+        "candidate_errors": 1,
+        "cohort_ref": "mobile-route-a",
+        "metric": "lcp_p75",
+        "unit": "milliseconds",
+        "complete": true
+      },
+      "proposal_sha256": "32cd0f41cfaf379f567cb3b4d9a77190970ff2c345d16221a99a42e4d55fe66b",
+      "previous_sha256": "5feaa2308a7a19d906d7f2df9c9eb58668ab1020761dc48a77c35214d134933b"
+    },
+    {
+      "receipt_ref": "receipt-3",
+      "stage": "review",
+      "actor_ref": "actor-3",
+      "site_id": "research-b",
+      "recorded_at": "2026-12-19T00:04:00Z",
+      "mode": "synthetic",
+      "payload": {
+        "accepted": true
+      },
+      "proposal_sha256": "32cd0f41cfaf379f567cb3b4d9a77190970ff2c345d16221a99a42e4d55fe66b",
+      "previous_sha256": "d215eaeb2b03870577fffcb8dc9440c58bb85b25df80ba86fad17c23b94fe6dd"
+    },
+    {
+      "receipt_ref": "receipt-4",
+      "stage": "approval",
+      "actor_ref": "actor-4",
+      "site_id": "research-b",
+      "recorded_at": "2026-12-19T00:05:00Z",
+      "mode": "synthetic",
+      "payload": {
+        "accepted": true,
+        "scope": "offline-rehearsal"
+      },
+      "proposal_sha256": "32cd0f41cfaf379f567cb3b4d9a77190970ff2c345d16221a99a42e4d55fe66b",
+      "previous_sha256": "678422992e839d4b05dc516429e31d180aff41c72394c63045cfb5134b527664"
+    },
+    {
+      "receipt_ref": "receipt-5",
+      "stage": "rollback",
+      "actor_ref": "actor-5",
+      "site_id": "research-b",
+      "recorded_at": "2026-12-19T00:06:00Z",
+      "mode": "synthetic",
+      "payload": {
+        "restored_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "started_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "verified": true
+      },
+      "proposal_sha256": "32cd0f41cfaf379f567cb3b4d9a77190970ff2c345d16221a99a42e4d55fe66b",
+      "previous_sha256": "bf69b2cfebf0e888ce63a6262d04ed7b7935106d54a7678a144192f441d3a6b5"
+    }
+  ],
+  "as_of": "2026-12-19T01:00:00Z"
+}

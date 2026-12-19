@@ -1,0 +1,162 @@
+{
+  "as_of": "2026-12-20T00:00:00Z",
+  "policy": {
+    "min_samples": 50,
+    "min_coverage_bps": 8000,
+    "max_coverage_delta_bps": 1000,
+    "max_age_seconds": 172800,
+    "max_gap_seconds": 86400,
+    "absolute_delta_ms": 100,
+    "relative_delta_bps": 1000
+  },
+  "cohorts": [
+    {
+      "cohort": {
+        "site_id": "research-a",
+        "origin_ref": "synthetic-origin",
+        "route_ref": "article",
+        "device": "mobile",
+        "network_ref": "synthetic-network",
+        "region_ref": "synthetic-region",
+        "mode": "field",
+        "metric": "lcp_p75"
+      },
+      "baseline": {
+        "receipt_ref": "lcp-before",
+        "source_ref": "synthetic-rum",
+        "profile_ref": "synthetic-nav-v1",
+        "revision_ref": "rev-before",
+        "window_start": "2026-12-17T00:00:00Z",
+        "window_end": "2026-12-18T00:00:00Z",
+        "complete": true,
+        "eligible_count": 100,
+        "histogram": [
+          [
+            1500,
+            50
+          ],
+          [
+            2400,
+            25
+          ],
+          [
+            4000,
+            25
+          ]
+        ]
+      },
+      "current": {
+        "receipt_ref": "lcp-after",
+        "source_ref": "synthetic-rum",
+        "profile_ref": "synthetic-nav-v1",
+        "revision_ref": "rev-after",
+        "window_start": "2026-12-18T00:00:00Z",
+        "window_end": "2026-12-19T00:00:00Z",
+        "complete": true,
+        "eligible_count": 100,
+        "histogram": [
+          [
+            2500,
+            50
+          ],
+          [
+            4200,
+            25
+          ],
+          [
+            5000,
+            25
+          ]
+        ]
+      }
+    },
+    {
+      "cohort": {
+        "site_id": "research-a",
+        "origin_ref": "synthetic-origin",
+        "route_ref": "article",
+        "device": "mobile",
+        "network_ref": "synthetic-network",
+        "region_ref": "synthetic-region",
+        "mode": "field",
+        "metric": "fcp_p75"
+      },
+      "baseline": {
+        "receipt_ref": "fcp-before",
+        "source_ref": "synthetic-rum",
+        "profile_ref": "synthetic-nav-v1",
+        "revision_ref": "rev-before",
+        "window_start": "2026-12-17T00:00:00Z",
+        "window_end": "2026-12-18T00:00:00Z",
+        "complete": true,
+        "eligible_count": 100,
+        "histogram": [
+          [
+            2000,
+            100
+          ]
+        ]
+      },
+      "current": {
+        "receipt_ref": "fcp-after",
+        "source_ref": "synthetic-rum",
+        "profile_ref": "synthetic-nav-v1",
+        "revision_ref": "rev-after",
+        "window_start": "2026-12-18T00:00:00Z",
+        "window_end": "2026-12-19T00:00:00Z",
+        "complete": true,
+        "eligible_count": 100,
+        "histogram": [
+          [
+            1500,
+            100
+          ]
+        ]
+      }
+    },
+    {
+      "cohort": {
+        "site_id": "research-a",
+        "origin_ref": "synthetic-origin",
+        "route_ref": "article",
+        "device": "mobile",
+        "network_ref": "synthetic-network",
+        "region_ref": "synthetic-region",
+        "mode": "field",
+        "metric": "ttfb_p75"
+      },
+      "baseline": {
+        "receipt_ref": "ttfb-before",
+        "source_ref": "synthetic-rum",
+        "profile_ref": "synthetic-nav-v1",
+        "revision_ref": "rev-before",
+        "window_start": "2026-12-17T00:00:00Z",
+        "window_end": "2026-12-18T00:00:00Z",
+        "complete": true,
+        "eligible_count": 100,
+        "histogram": [
+          [
+            700,
+            100
+          ]
+        ]
+      },
+      "current": {
+        "receipt_ref": "ttfb-after",
+        "source_ref": "synthetic-rum",
+        "profile_ref": "synthetic-nav-v1",
+        "revision_ref": "rev-after",
+        "window_start": "2026-12-18T00:00:00Z",
+        "window_end": "2026-12-19T00:00:00Z",
+        "complete": true,
+        "eligible_count": 100,
+        "histogram": [
+          [
+            500,
+            5
+          ]
+        ]
+      }
+    }
+  ]
+}
