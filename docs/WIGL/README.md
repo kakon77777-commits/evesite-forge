@@ -51,3 +51,7 @@ See [WIGL-01 baseline and state matrix](WIGL-01.md) for the offline K02 integrat
 ## WIGL-02
 
 See [WIGL-02 account metering, quota and cost governance](WIGL-02.md) for the offline provider-meter and tariff contract, conditional forecast, budget states and K11 boundary.
+
+## WIGL-03
+
+See [WIGL-03 edge cache and route audit](WIGL-03.md) for exact-selector safety, matched synthetic meter receipts, request/CPU distinction and candidate-only routing decisions.
