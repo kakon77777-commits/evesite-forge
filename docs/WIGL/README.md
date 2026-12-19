@@ -59,3 +59,7 @@ See [WIGL-03 edge cache and route audit](WIGL-03.md) for exact-selector safety, 
 ## WIGL-04
 
 See [WIGL-04 performance cohorts and regression governance](WIGL-04.md) for exact frequency-based P75, sample and coverage gates, field/lab separation and conservative regression tripwires.
+
+## WIGL-05
+
+See [WIGL-05 search indexing and migration](WIGL-05.md) for exact URL inventory, independent sitemap/fetch/inspection receipts, canonical and redirect graph checks and candidate-only migration decisions.

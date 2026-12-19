@@ -1,0 +1,119 @@
+{
+  "as_of": "2026-12-20T00:00:00Z",
+  "policy": {
+    "max_age_seconds": 172800,
+    "max_skew_seconds": 3600,
+    "max_hops": 3
+  },
+  "pages": [
+    {
+      "site_id": "research-b",
+      "url": "https://example.com/old",
+      "intent": "redirect",
+      "fetch": {
+        "receipt_ref": "old-fetch",
+        "source_ref": "synthetic-http",
+        "observed_at": "2026-12-19T00:00:00Z",
+        "complete": true,
+        "profile_ref": "synthetic-googlebot-profile",
+        "status": 301,
+        "location": "https://example.net/new",
+        "robots": "allowed",
+        "noindex": false,
+        "canonical_state": "absent",
+        "canonical": null
+      },
+      "sitemap": {
+        "receipt_ref": "old-sitemap",
+        "source_ref": "synthetic-sitemap",
+        "observed_at": "2026-12-19T00:00:00Z",
+        "complete": true,
+        "listed": false
+      },
+      "inspection": {
+        "receipt_ref": "old-inspect",
+        "source_ref": "synthetic-inspection",
+        "observed_at": "2026-12-19T00:00:00Z",
+        "complete": true,
+        "state": "not-indexed",
+        "selected_canonical": null,
+        "reason_ref": "synthetic-status",
+        "reason_class": "redirect"
+      }
+    },
+    {
+      "site_id": "research-a",
+      "url": "https://example.net/new",
+      "intent": "index",
+      "fetch": {
+        "receipt_ref": "new-fetch",
+        "source_ref": "synthetic-http",
+        "observed_at": "2026-12-19T00:00:00Z",
+        "complete": true,
+        "profile_ref": "synthetic-googlebot-profile",
+        "status": 200,
+        "location": null,
+        "robots": "allowed",
+        "noindex": false,
+        "canonical_state": "present",
+        "canonical": "https://example.net/new"
+      },
+      "sitemap": {
+        "receipt_ref": "new-sitemap",
+        "source_ref": "synthetic-sitemap",
+        "observed_at": "2026-12-19T00:00:00Z",
+        "complete": true,
+        "listed": true
+      },
+      "inspection": {
+        "receipt_ref": "new-inspect",
+        "source_ref": "synthetic-inspection",
+        "observed_at": "2026-12-19T00:00:00Z",
+        "complete": true,
+        "state": "not-indexed",
+        "selected_canonical": null,
+        "reason_ref": "synthetic-status",
+        "reason_class": "discovered-not-indexed"
+      }
+    },
+    {
+      "site_id": "research-a",
+      "url": "https://example.net/blocked",
+      "intent": "index",
+      "fetch": {
+        "receipt_ref": "blocked-fetch",
+        "source_ref": "synthetic-http",
+        "observed_at": "2026-12-19T00:00:00Z",
+        "complete": true,
+        "profile_ref": "synthetic-googlebot-profile",
+        "status": 200,
+        "location": null,
+        "robots": "allowed",
+        "noindex": true,
+        "canonical_state": "present",
+        "canonical": "https://example.net/blocked"
+      },
+      "sitemap": {
+        "receipt_ref": "blocked-sitemap",
+        "source_ref": "synthetic-sitemap",
+        "observed_at": "2026-12-19T00:00:00Z",
+        "complete": true,
+        "listed": true
+      },
+      "inspection": null
+    }
+  ],
+  "migrations": [
+    {
+      "migration_id": "synthetic-move",
+      "old_url": "https://example.com/old",
+      "new_url": "https://example.net/new",
+      "controls": {
+        "evidence_ref": "synthetic-move-controls",
+        "scope_verified": true,
+        "content_equivalent": true,
+        "rollback_verified": true
+      }
+    }
+  ]
+}
