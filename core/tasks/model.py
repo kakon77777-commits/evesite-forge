@@ -14,7 +14,7 @@ STATES = ("proposed", "queued", "running", "retry-wait", "succeeded",
           "escalated", "rejected", "cancelled")
 TERMINAL = {"succeeded", "escalated", "rejected", "cancelled"}
 INTENT_TOOL = {"read-site": "registry.site.read", "read-preview": "preview.version.read",
-               "inspect-preview": "preview.inspect"}
+               "inspect-preview": "preview.inspect", "read-wigl": "wigl.synthetic.read"}
 EVENT_INTENT = {"routine-review": None, "version-check": None,
                 "stale-evidence": "observe-health", "reported-anomaly": "observe-health",
                 "release-review": "review-release", "rollback-review": "review-rollback"}

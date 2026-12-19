@@ -9,6 +9,7 @@ from core.discovery.engine import digest
 from core.forge import generator as g, pipeline as p
 from core.registry.model import identity, normalize
 from core.governance import broker as b
+from core.infrastructure_governance import manager as wigl
 
 
 def registry_input(store, site_id, revision, *, target_id):
@@ -55,12 +56,13 @@ class LocalExecutor:
     No admin key, no ticket issuance, no generic dispatch or external capability.
     """
     def __init__(self, broker, *, executor_id, registry_target_id="registry-local", preview_target_id="preview-local",
-                 staging_target_id="staging-local"):
+                 staging_target_id="staging-local", wigl_target_id="wigl-local"):
         self.broker=broker
         self.executor_id=identity(executor_id,"executor_id")
         self.registry_target_id=identity(registry_target_id,"registry_target_id")
         self.preview_target_id=identity(preview_target_id,"preview_target_id")
         self.staging_target_id=identity(staging_target_id,"staging_target_id")
+        self.wigl_target_id=identity(wigl_target_id,"wigl_target_id")
 
     def _consume(self,ticket,req,principal_id,now):
         verdict=self.broker.consume(ticket,req,principal_id=principal_id,executor_id=self.executor_id,now=now)
@@ -69,6 +71,11 @@ class LocalExecutor:
 
     def read_site(self,store,site_id,revision,*,ticket,principal_id,now=None):
         req,value=registry_input(store,site_id,revision,target_id=self.registry_target_id)
+        self._consume(ticket,req,principal_id,now)
+        return value
+
+    def read_wigl(self,store,site_id,revision,*,ticket,principal_id,now=None):
+        req,value=wigl.report_input(store,site_id,revision,target_id=self.wigl_target_id)
         self._consume(ticket,req,principal_id,now)
         return value
 

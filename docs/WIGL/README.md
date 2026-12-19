@@ -79,3 +79,7 @@ See [WIGL-08 API/MCP admission and metering](WIGL-08.md) for shadow authorizatio
 ## WIGL-09
 
 See [WIGL-09 cross-site rule learning and rollback governance](WIGL-09.md) for exact candidate bindings, paired synthetic evidence, ordered receipt replay, scoped offline review/approval and rollback evidence; no live execution.
+
+## WIGL-10
+
+See [WIGL-10 manager integration and synthetic acceptance](WIGL-10.md). The fixed synthetic suite replays WIGL-00–09 through the existing K12 exact read-only grant, K15 closed JSON tool and K16 reviewed task receipt; no additional manager or live authority. All eleven reference development stages are implemented; production and operational acceptance remain HOLD / not-run.
